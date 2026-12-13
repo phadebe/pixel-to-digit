@@ -1,7 +1,1052 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Maths and statistics · Pixel-to-digit</title><link rel=stylesheet href=style.css>
-<aside><a class=brand href=index.html><svg viewBox="0 0 7 7" width="29" fill="#6652c5"><path d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"/></svg>Pixel-to-digit</a>
-<label class=search><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input placeholder="Search handbook" aria-label="Search handbook"><kbd>/</kbd></label>
-<h4>Contents</h4><nav><a href="index.html" class=""><small>00</small>Introduction</a><a href="part-1.html" class=""><small>01</small>ML foundations</a><a href="part-2.html" class=""><small>02</small>Data representation</a><a href="part-3.html" class=""><small>03</small>Python for data science</a><a href="part-4.html" class="active"><small>04</small>Maths and statistics</a><a href="part-5.html" class=""><small>05</small>Logistic regression</a><a href="part-6.html" class=""><small>06</small>ML workflow</a><a href="part-7.html" class=""><small>07</small>Memory and storage</a><a href="part-8.html" class=""><small>08</small>Model evaluation</a><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a><a href="part-10.html" class=""><small>10</small>Software engineering</a><a href="part-11.html" class=""><small>11</small>Learning journey</a><a href="part-12.html" class=""><small>12</small>Interview preparation</a><a href="part-13.html" class=""><small>13</small>Knowledge map</a><a href="part-14.html" class=""><small>14</small>Final perspective</a></nav></aside>
-<header><button aria-label="Toggle contents" id=menu>☰</button> Pixel-to-digit</header>
-<main><div class=trail><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17"/></svg>Handbook <span>›</span> Maths and statistics<button id=mark aria-label="Bookmark page" title="Bookmark page"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5"><path d="M4 2H16V18L10 14L4 18Z"/></svg></button></div>
-<article><h1>Mathematics and statistics</h1><h2 class="title"><span><strong>13. Mean, variance and standard deviation</strong></span></h2><p class="text"><span>These statistical concepts are essential for understanding what </span><code class="code"><span>StandardScaler</span></code><span> actually does.</span></p><p class="text"><span>The </span><span class="text"><span><strong>mean</strong></span></span><span> is the arithmetic average of a collection of values.</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>μ</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow></semantics></math></span></span></span></div><p class="text"><span>The </span><span class="text"><span><strong>variance</strong></span></span><span> measures the average squared deviation from the mean.</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></semantics></math></span></span></span></div><p class="text"><span>The </span><span class="text"><span><strong>standard deviation</strong></span></span><span> is the square root of the variance.</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>σ</mi><mo>=</mo><msqrt><msup><mi>σ</mi><mn>2</mn></msup></msqrt></mrow></semantics></math></span></span></span></div><p class="text"><span>Variance tells you how dispersed values are. Standard deviation expresses that dispersion using the original units of measurement.</span></p><p class="text"><span>The formulas above use population variance. Sample variance commonly uses </span><span class="math"><span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></semantics></math></span></span></span><span> instead of </span><span class="math"><span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow></semantics></math></span></span></span><span>. Scikit-learn's </span><code class="code"><span>StandardScaler</span></code><span> uses the population-style calculation.</span></p><section id="lab156"></section><p class="text"><span>Two datasets can have the same mean while having entirely different distributions.</span></p><p class="text"><span>For MNIST, every pixel column has its own distribution across all the images. Corner pixels are frequently dark, whereas central pixels vary more because they are more likely to contain handwritten strokes.</span></p><p class="text"><span>That variation is meaningful to your model.</span></p><h2 class="title"><span><strong>14. Dataset scaling and standardisation</strong></span></h2><p class="text"><span>This is one of the most recent concepts you have been working through.</span></p><p class="text"><span>Scaling changes the numerical representation of features to make them more suitable for mathematical processing.</span></p><p class="text"><span>Imagine training a model that uses both annual income and age.</span></p><div class="scroll"><table><tbody><tr class="table-row"><th class="table-cell"><p class="text"><span>Person</span></p></th><th class="table-cell"><p class="text"><span>Age</span></p></th><th class="table-cell"><p class="text"><span>Income</span></p></th></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>A</span></p></td><td class="table-cell"><p class="text"><span>20</span></p></td><td class="table-cell"><p class="text"><span>150,000</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>B</span></p></td><td class="table-cell"><p class="text"><span>30</span></p></td><td class="table-cell"><p class="text"><span>350,000</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>C</span></p></td><td class="table-cell"><p class="text"><span>40</span></p></td><td class="table-cell"><p class="text"><span>550,000</span></p></td></tr></tbody></table></div><p class="text"><span>Both features may be important, but income has a much larger numerical magnitude.</span></p><p class="text"><span>For many optimisation algorithms, this mismatch creates poorly conditioned optimisation problems. Feature scale can also affect how regularisation penalises model coefficients.</span></p><h3 class="title"><span><strong>Common scaling techniques</strong></span></h3><div class="scroll"><table><tbody><tr class="table-row"><th class="table-cell"><p class="text"><span>Technique</span></p></th><th class="table-cell"><p class="text"><span>Transformation</span></p></th><th class="table-cell"><p class="text"><span>Purpose</span></p></th></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Standardisation</span></p></td><td class="table-cell"><p class="text"><span>Subtract mean, divide by standard deviation</span></p></td><td class="table-cell"><p class="text"><span>Centre and standardise dispersion</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Min-max scaling</span></p></td><td class="table-cell"><p class="text"><span>Rescale relative to minimum and maximum</span></p></td><td class="table-cell"><p class="text"><span>Map to a specified range</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Fixed-range scaling</span></p></td><td class="table-cell"><p class="text"><span>Divide pixels by 255</span></p></td><td class="table-cell"><p class="text"><span>Map grayscale pixels to 0–1</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Robust scaling</span></p></td><td class="table-cell"><p class="text"><span>Use median and interquartile range</span></p></td><td class="table-cell"><p class="text"><span>Reduce sensitivity to outliers</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Unit norm normalisation</span></p></td><td class="table-cell"><p class="text"><span>Divide by vector norm</span></p></td><td class="table-cell"><p class="text"><span>Give samples equal vector length</span></p></td></tr></tbody></table></div><p class="text"><span>You are using standardisation:</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow></semantics></math></span></span></span></div><p class="text"><span>The result, called a </span><span class="text"><span><strong>z-score</strong></span></span><span>, describes how many standard deviations a value lies above or below its feature mean.</span></p><section id="lab172"></section><p class="text"><span>In your dataset, standardisation occurs feature by feature. Each of the 784 pixel columns gets its own mean and variance calculated across training images.</span></p><p class="text"><span>It is not scaling each handwritten image independently.</span></p><p class="text"><span>After standardisation, nonconstant training features have approximately zero mean and unit variance.</span></p><p class="text"><span>Some crucial interview distinctions are that standardisation does not guarantee a normal distribution, does not necessarily restrict values to 0–1, does not reduce the number of features and does not inherently compress data.</span></p><p class="text"><span>For a zero-variance feature, scikit-learn uses a scaling factor of one to avoid division by zero.</span></p><h3 class="title"><span><strong>Why scale MNIST when every pixel is already between 0 and 255?</strong></span></h3><p class="text"><span>Although every feature shares the same theoretical range, individual pixels can have very different means and variances.</span></p><p class="text"><span>A corner pixel may almost always contain zero, while a central pixel may frequently vary across the entire range.</span></p><p class="text"><span>Standardisation accounts for these differences in observed distributions.</span></p><p class="text"><span>However, scaling is not automatically beneficial for every dataset or model. For example, it can amplify variation in rarely active pixels. Whether it improves accuracy must be determined experimentally.</span></p><h2 class="title"><span><strong>15. Probability</strong></span></h2><p class="text"><span>Machine learning frequently deals with uncertainty rather than absolute knowledge.</span></p><p class="text"><span>Your model might produce a probability distribution resembling this:</span></p><div class="box" style=""><div class="row" style=""><h3 class="title"><span><strong>Example digit prediction</strong></span></h3><div class="spacer"></div><span class="caption"><span>Illustrative probabilities</span></span></div><div class="row" style=""><p class="text"><span>0</span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(148, 163, 184);height: 13px;width: 1%"></div></div><p class="text"><span>1</span><span>%</span></p></div><div class="row" style=""><p class="text"><span>1</span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(148, 163, 184);height: 13px;width: 1%"></div></div><p class="text"><span>1</span><span>%</span></p></div><div class="row" style=""><p class="text"><span>2</span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(148, 163, 184);height: 13px;width: 2%"></div></div><p class="text"><span>2</span><span>%</span></p></div><div class="row" style=""><p class="text"><span>3</span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(148, 163, 184);height: 13px;width: 1%"></div></div><p class="text"><span>1</span><span>%</span></p></div><div class="row" style=""><p class="text"><span>4</span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(148, 163, 184);height: 13px;width: 1%"></div></div><p class="text"><span>1</span><span>%</span></p></div><div class="row" style=""><p class="text"><span>5</span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(148, 163, 184);height: 13px;width: 3%"></div></div><p class="text"><span>3</span><span>%</span></p></div><div class="row" style=""><p class="text"><span>6</span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(148, 163, 184);height: 13px;width: 1%"></div></div><p class="text"><span>1</span><span>%</span></p></div><div class="row" style=""><p class="text"><span><strong>7</strong></span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(13, 148, 136);height: 13px;width: 84%"></div></div><p class="text"><span>84</span><span>%</span></p></div><div class="row" style=""><p class="text"><span>8</span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(148, 163, 184);height: 13px;width: 1%"></div></div><p class="text"><span>1</span><span>%</span></p></div><div class="row" style=""><p class="text"><span>9</span></p><div class="box" style="background-color: var(--color-surface-tertiary);height: 13px"><div class="box" style="background-color: rgb(148, 163, 184);height: 13px;width: 5%"></div></div><p class="text"><span>5</span><span>%</span></p></div><div class="divider"></div><div class="row" style=""><p class="text"><span>Predicted class</span></p><div class="spacer"></div><p class="text"><span class="text"><span><strong>7</strong></span></span></p></div></div><p class="text"><span>The model assigns probability estimates to possible classes and selects the class with the highest estimated probability.</span></p><p class="text"><span>The probabilities sum to one:</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>9</mn></munderover><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mi>k</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow></semantics></math></span></span></span></div><p class="text"><span>The notation </span><span class="math"><span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mn>7</mn><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></semantics></math></span></span></span><span> means the estimated probability that the target is 7, given the observed features </span><span class="math"><span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow></semantics></math></span></span></span><span>.</span></p><p class="text"><span>An important distinction is that an estimated probability of 84% does not guarantee the prediction is correct. Reliable probability estimates require good probability calibration, which is a separate property from classification accuracy.</span></p><h2 class="title"><span><strong>16. Linear algebra: weights and dot products</strong></span></h2><p class="text"><span>Linear algebra is the mathematical foundation of your current classifier.</span></p><p class="text"><span>Consider a simplified image with four pixels.</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>100</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>200</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>50</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mspace width="2em"></mspace><mi>w</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.5</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>0.1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.3</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow></semantics></math></span></span></span></div><p class="text"><span>The dot product multiplies corresponding components and sums the results.</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow></semantics></math></span></span></span></div><div class="box" style=""><div class="grid" style="grid-template-columns: repeat(4, minmax(0px, 1fr))"><div class="grid-item"><div class="box" style=""><div class="box" style="background-color: var(--color-surface);width: 100%"><p class="text"><span>100</span></p></div><span class="caption"><span>×</span></span><div class="box" style="background-color: rgba(8, 145, 178, 0.082);width: 100%"><p class="text"><span>0.2</span></p></div><span class="caption"><span>=</span></span><p class="text"><span>20</span></p></div></div><div class="grid-item"><div class="box" style=""><div class="box" style="background-color: var(--color-surface);width: 100%"><p class="text"><span>200</span></p></div><span class="caption"><span>×</span></span><div class="box" style="background-color: rgba(8, 145, 178, 0.082);width: 100%"><p class="text"><span>0.5</span></p></div><span class="caption"><span>=</span></span><p class="text"><span>100</span></p></div></div><div class="grid-item"><div class="box" style=""><div class="box" style="background-color: var(--color-surface);width: 100%"><p class="text"><span>50</span></p></div><span class="caption"><span>×</span></span><div class="box" style="background-color: rgba(8, 145, 178, 0.082);width: 100%"><p class="text"><span>−0.1</span></p></div><span class="caption"><span>=</span></span><p class="text"><span>-5</span></p></div></div><div class="grid-item"><div class="box" style=""><div class="box" style="background-color: var(--color-surface);width: 100%"><p class="text"><span>0</span></p></div><span class="caption"><span>×</span></span><div class="box" style="background-color: rgba(8, 145, 178, 0.082);width: 100%"><p class="text"><span>0.3</span></p></div><span class="caption"><span>=</span></span><p class="text"><span>0</span></p></div></div></div><div class="divider"></div><p class="text"><span>20 + 100 − 5 + 0</span></p><h1 class="title"><span><strong>115</strong></span></h1><span class="caption"><span>The dot product reduces a collection of weighted inputs to a single score.</span></span></div><p class="text"><span>Add a bias term:</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi></mrow></semantics></math></span></span></span></div><p class="text"><span>This is the fundamental linear calculation underlying both linear and logistic regression.</span></p><p class="text"><span>The weight determines how a feature contributes to the score. Positive weights increase it, negative weights decrease it, and weights close to zero have little direct effect.</span></p><p class="text"><span>The bias allows the model to shift its output independently of the feature values.</span></p><p class="text"><span>For your actual model, these calculations involve 784 features rather than four.</span></p></article><footer><a href="part-3.html">← Python for data science</a><a href="part-5.html">Logistic regression →</a></footer></main><script src=app.js></script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Maths and statistics · Pixel-to-digit</title
+  ><link rel="stylesheet" href="style.css" />
+  <aside>
+    <a class="brand" href="index.html"
+      ><svg viewBox="0 0 7 7" width="29" fill="#6652c5">
+        <path
+          d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"
+        /></svg
+      >Pixel-to-digit</a
+    >
+    <label class="search"
+      ><svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+      >
+        <circle cx="8" cy="8" r="6" />
+        <path d="M13 13l5 5" /></svg
+      ><input placeholder="Search handbook" aria-label="Search handbook" /><kbd
+        >/</kbd
+      ></label
+    >
+    <h4>Contents</h4>
+    <nav>
+      <a href="index.html" class=""><small>00</small>Introduction</a
+      ><a href="part-1.html" class=""><small>01</small>ML foundations</a
+      ><a href="part-2.html" class=""><small>02</small>Data representation</a
+      ><a href="part-3.html" class=""
+        ><small>03</small>Python for data science</a
+      ><a href="part-4.html" class="active"
+        ><small>04</small>Maths and statistics</a
+      ><a href="part-5.html" class=""><small>05</small>Logistic regression</a
+      ><a href="part-6.html" class=""><small>06</small>ML workflow</a
+      ><a href="part-7.html" class=""><small>07</small>Memory and storage</a
+      ><a href="part-8.html" class=""><small>08</small>Model evaluation</a
+      ><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a
+      ><a href="part-10.html" class=""><small>10</small>Software engineering</a
+      ><a href="part-11.html" class=""><small>11</small>Learning journey</a
+      ><a href="part-12.html" class=""><small>12</small>Interview preparation</a
+      ><a href="part-13.html" class=""><small>13</small>Knowledge map</a
+      ><a href="part-14.html" class=""><small>14</small>Final perspective</a>
+    </nav>
+  </aside>
+  <header>
+    <button aria-label="Toggle contents" id="menu">☰</button> Pixel-to-digit
+  </header>
+  <main>
+    <div class="trail">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="1.5"
+      >
+        <path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17" /></svg
+      >Handbook <span>›</span> Maths and statistics<button
+        id="mark"
+        aria-label="Bookmark page"
+        title="Bookmark page"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M4 2H16V18L10 14L4 18Z" />
+        </svg>
+      </button>
+    </div>
+    <article>
+      <h1>Mathematics and statistics</h1>
+      <h2 class="title">
+        <span><strong>13. Mean, variance and standard deviation</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >These statistical concepts are essential for understanding what </span
+        ><code class="code"><span>StandardScaler</span></code
+        ><span> actually does.</span>
+      </p>
+      <p class="text">
+        <span>The </span
+        ><span class="text"
+          ><span><strong>mean</strong></span></span
+        ><span> is the arithmetic average of a collection of values.</span>
+      </p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><mi>μ</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac
+                    ><munderover
+                      ><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow
+                      ><mi>n</mi></munderover
+                    ><msub><mi>x</mi><mi>i</mi></msub></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span>The </span
+        ><span class="text"
+          ><span><strong>variance</strong></span></span
+        ><span> measures the average squared deviation from the mean.</span>
+      </p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><msup><mi>σ</mi><mn>2</mn></msup
+                    ><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac
+                    ><munderover
+                      ><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow
+                      ><mi>n</mi></munderover
+                    ><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub
+                    ><mo>−</mo><mi>μ</mi
+                    ><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span>The </span
+        ><span class="text"
+          ><span><strong>standard deviation</strong></span></span
+        ><span> is the square root of the variance.</span>
+      </p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><mi>σ</mi><mo>=</mo
+                    ><msqrt
+                      ><msup><mi>σ</mi><mn>2</mn></msup></msqrt
+                    ></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span
+          >Variance tells you how dispersed values are. Standard deviation
+          expresses that dispersion using the original units of
+          measurement.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >The formulas above use population variance. Sample variance commonly
+          uses </span
+        ><span class="math"
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML"
+                ><semantics
+                  ><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        ><span> instead of </span
+        ><span class="math"
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML"
+                ><semantics
+                  ><mrow><mi>n</mi></mrow></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        ><span>. Scikit-learn's </span
+        ><code class="code"><span>StandardScaler</span></code
+        ><span> uses the population-style calculation.</span>
+      </p>
+      <section id="lab156"></section>
+      <p class="text">
+        <span
+          >Two datasets can have the same mean while having entirely different
+          distributions.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >For MNIST, every pixel column has its own distribution across all the
+          images. Corner pixels are frequently dark, whereas central pixels vary
+          more because they are more likely to contain handwritten
+          strokes.</span
+        >
+      </p>
+      <p class="text">
+        <span>That variation is meaningful to your model.</span>
+      </p>
+      <h2 class="title">
+        <span><strong>14. Dataset scaling and standardisation</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >This is one of the most recent concepts you have been working
+          through.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Scaling changes the numerical representation of features to make them
+          more suitable for mathematical processing.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Imagine training a model that uses both annual income and age.</span
+        >
+      </p>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr class="table-row">
+              <th class="table-cell">
+                <p class="text"><span>Person</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Age</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Income</span></p>
+              </th>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>A</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>20</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>150,000</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>B</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>30</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>350,000</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>C</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>40</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>550,000</span></p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text">
+        <span
+          >Both features may be important, but income has a much larger
+          numerical magnitude.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >For many optimisation algorithms, this mismatch creates poorly
+          conditioned optimisation problems. Feature scale can also affect how
+          regularisation penalises model coefficients.</span
+        >
+      </p>
+      <h3 class="title">
+        <span><strong>Common scaling techniques</strong></span>
+      </h3>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr class="table-row">
+              <th class="table-cell">
+                <p class="text"><span>Technique</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Transformation</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Purpose</span></p>
+              </th>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Standardisation</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Subtract mean, divide by standard deviation</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Centre and standardise dispersion</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Min-max scaling</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Rescale relative to minimum and maximum</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Map to a specified range</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Fixed-range scaling</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Divide pixels by 255</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Map grayscale pixels to 0–1</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Robust scaling</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Use median and interquartile range</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Reduce sensitivity to outliers</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Unit norm normalisation</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Divide by vector norm</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Give samples equal vector length</span>
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text"><span>You are using standardisation:</span></p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><mi>z</mi><mo>=</mo
+                    ><mfrac
+                      ><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow
+                      ><mi>σ</mi></mfrac
+                    ></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span>The result, called a </span
+        ><span class="text"
+          ><span><strong>z-score</strong></span></span
+        ><span
+          >, describes how many standard deviations a value lies above or below
+          its feature mean.</span
+        >
+      </p>
+      <section id="lab172"></section>
+      <p class="text">
+        <span
+          >In your dataset, standardisation occurs feature by feature. Each of
+          the 784 pixel columns gets its own mean and variance calculated across
+          training images.</span
+        >
+      </p>
+      <p class="text">
+        <span>It is not scaling each handwritten image independently.</span>
+      </p>
+      <p class="text">
+        <span
+          >After standardisation, nonconstant training features have
+          approximately zero mean and unit variance.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Some crucial interview distinctions are that standardisation does not
+          guarantee a normal distribution, does not necessarily restrict values
+          to 0–1, does not reduce the number of features and does not inherently
+          compress data.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >For a zero-variance feature, scikit-learn uses a scaling factor of
+          one to avoid division by zero.</span
+        >
+      </p>
+      <h3 class="title">
+        <span
+          ><strong
+            >Why scale MNIST when every pixel is already between 0 and
+            255?</strong
+          ></span
+        >
+      </h3>
+      <p class="text">
+        <span
+          >Although every feature shares the same theoretical range, individual
+          pixels can have very different means and variances.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >A corner pixel may almost always contain zero, while a central pixel
+          may frequently vary across the entire range.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Standardisation accounts for these differences in observed
+          distributions.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >However, scaling is not automatically beneficial for every dataset or
+          model. For example, it can amplify variation in rarely active pixels.
+          Whether it improves accuracy must be determined experimentally.</span
+        >
+      </p>
+      <h2 class="title">
+        <span><strong>15. Probability</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >Machine learning frequently deals with uncertainty rather than
+          absolute knowledge.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Your model might produce a probability distribution resembling
+          this:</span
+        >
+      </p>
+      <div class="box" style="">
+        <div class="row" style="">
+          <h3 class="title">
+            <span><strong>Example digit prediction</strong></span>
+          </h3>
+          <div class="spacer"></div>
+          <span class="caption"><span>Illustrative probabilities</span></span>
+        </div>
+        <div class="row" style="">
+          <p class="text"><span>0</span></p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(148, 163, 184);
+                height: 13px;
+                width: 1%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>1</span><span>%</span></p>
+        </div>
+        <div class="row" style="">
+          <p class="text"><span>1</span></p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(148, 163, 184);
+                height: 13px;
+                width: 1%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>1</span><span>%</span></p>
+        </div>
+        <div class="row" style="">
+          <p class="text"><span>2</span></p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(148, 163, 184);
+                height: 13px;
+                width: 2%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>2</span><span>%</span></p>
+        </div>
+        <div class="row" style="">
+          <p class="text"><span>3</span></p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(148, 163, 184);
+                height: 13px;
+                width: 1%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>1</span><span>%</span></p>
+        </div>
+        <div class="row" style="">
+          <p class="text"><span>4</span></p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(148, 163, 184);
+                height: 13px;
+                width: 1%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>1</span><span>%</span></p>
+        </div>
+        <div class="row" style="">
+          <p class="text"><span>5</span></p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(148, 163, 184);
+                height: 13px;
+                width: 3%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>3</span><span>%</span></p>
+        </div>
+        <div class="row" style="">
+          <p class="text"><span>6</span></p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(148, 163, 184);
+                height: 13px;
+                width: 1%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>1</span><span>%</span></p>
+        </div>
+        <div class="row" style="">
+          <p class="text">
+            <span><strong>7</strong></span>
+          </p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(13, 148, 136);
+                height: 13px;
+                width: 84%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>84</span><span>%</span></p>
+        </div>
+        <div class="row" style="">
+          <p class="text"><span>8</span></p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(148, 163, 184);
+                height: 13px;
+                width: 1%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>1</span><span>%</span></p>
+        </div>
+        <div class="row" style="">
+          <p class="text"><span>9</span></p>
+          <div
+            class="box"
+            style="
+              background-color: var(--color-surface-tertiary);
+              height: 13px;
+            "
+          >
+            <div
+              class="box"
+              style="
+                background-color: rgb(148, 163, 184);
+                height: 13px;
+                width: 5%;
+              "
+            ></div>
+          </div>
+          <p class="text"><span>5</span><span>%</span></p>
+        </div>
+        <div class="divider"></div>
+        <div class="row" style="">
+          <p class="text"><span>Predicted class</span></p>
+          <div class="spacer"></div>
+          <p class="text">
+            <span class="text"
+              ><span><strong>7</strong></span></span
+            >
+          </p>
+        </div>
+      </div>
+      <p class="text">
+        <span
+          >The model assigns probability estimates to possible classes and
+          selects the class with the highest estimated probability.</span
+        >
+      </p>
+      <p class="text"><span>The probabilities sum to one:</span></p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><munderover
+                      ><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow
+                      ><mn>9</mn></munderover
+                    ><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo
+                    ><mi>k</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo
+                    ><mo>=</mo><mn>1</mn></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span>The notation </span
+        ><span class="math"
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML"
+                ><semantics
+                  ><mrow
+                    ><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo
+                    ><mn>7</mn><mo>∣</mo><mi>x</mi
+                    ><mo stretchy="false">)</mo></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        ><span>
+          means the estimated probability that the target is 7, given the
+          observed features </span
+        ><span class="math"
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML"
+                ><semantics
+                  ><mrow><mi>x</mi></mrow></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        ><span>.</span>
+      </p>
+      <p class="text">
+        <span
+          >An important distinction is that an estimated probability of 84% does
+          not guarantee the prediction is correct. Reliable probability
+          estimates require good probability calibration, which is a separate
+          property from classification accuracy.</span
+        >
+      </p>
+      <h2 class="title">
+        <span
+          ><strong>16. Linear algebra: weights and dot products</strong></span
+        >
+      </h2>
+      <p class="text">
+        <span
+          >Linear algebra is the mathematical foundation of your current
+          classifier.</span
+        >
+      </p>
+      <p class="text">
+        <span>Consider a simplified image with four pixels.</span>
+      </p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><mi>x</mi><mo>=</mo
+                    ><mrow
+                      ><mo fence="true">[</mo
+                      ><mtable
+                        rowspacing="0.16em"
+                        columnalign="center"
+                        columnspacing="1em"
+                        ><mtr
+                          ><mtd
+                            ><mstyle scriptlevel="0" displaystyle="false"
+                              ><mn>100</mn></mstyle
+                            ></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mstyle scriptlevel="0" displaystyle="false"
+                              ><mn>200</mn></mstyle
+                            ></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mstyle scriptlevel="0" displaystyle="false"
+                              ><mn>50</mn></mstyle
+                            ></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mstyle scriptlevel="0" displaystyle="false"
+                              ><mn>0</mn></mstyle
+                            ></mtd
+                          ></mtr
+                        ></mtable
+                      ><mo fence="true">]</mo></mrow
+                    ><mspace width="2em"></mspace><mi>w</mi><mo>=</mo
+                    ><mrow
+                      ><mo fence="true">[</mo
+                      ><mtable
+                        rowspacing="0.16em"
+                        columnalign="center"
+                        columnspacing="1em"
+                        ><mtr
+                          ><mtd
+                            ><mstyle scriptlevel="0" displaystyle="false"
+                              ><mn>0.2</mn></mstyle
+                            ></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mstyle scriptlevel="0" displaystyle="false"
+                              ><mn>0.5</mn></mstyle
+                            ></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mstyle scriptlevel="0" displaystyle="false"
+                              ><mrow><mo>−</mo><mn>0.1</mn></mrow></mstyle
+                            ></mtd
+                          ></mtr
+                        ><mtr
+                          ><mtd
+                            ><mstyle scriptlevel="0" displaystyle="false"
+                              ><mn>0.3</mn></mstyle
+                            ></mtd
+                          ></mtr
+                        ></mtable
+                      ><mo fence="true">]</mo></mrow
+                    ></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span
+          >The dot product multiplies corresponding components and sums the
+          results.</span
+        >
+      </p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><msup><mi>w</mi><mi>T</mi></msup
+                    ><mi>x</mi><mo>=</mo
+                    ><munderover
+                      ><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow
+                      ><mi>d</mi></munderover
+                    ><msub><mi>w</mi><mi>i</mi></msub
+                    ><msub><mi>x</mi><mi>i</mi></msub></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <div class="box" style="">
+        <div
+          class="grid"
+          style="grid-template-columns: repeat(4, minmax(0px, 1fr))"
+        >
+          <div class="grid-item">
+            <div class="box" style="">
+              <div
+                class="box"
+                style="background-color: var(--color-surface); width: 100%"
+              >
+                <p class="text"><span>100</span></p>
+              </div>
+              <span class="caption"><span>×</span></span>
+              <div
+                class="box"
+                style="background-color: rgba(8, 145, 178, 0.082); width: 100%"
+              >
+                <p class="text"><span>0.2</span></p>
+              </div>
+              <span class="caption"><span>=</span></span>
+              <p class="text"><span>20</span></p>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="box" style="">
+              <div
+                class="box"
+                style="background-color: var(--color-surface); width: 100%"
+              >
+                <p class="text"><span>200</span></p>
+              </div>
+              <span class="caption"><span>×</span></span>
+              <div
+                class="box"
+                style="background-color: rgba(8, 145, 178, 0.082); width: 100%"
+              >
+                <p class="text"><span>0.5</span></p>
+              </div>
+              <span class="caption"><span>=</span></span>
+              <p class="text"><span>100</span></p>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="box" style="">
+              <div
+                class="box"
+                style="background-color: var(--color-surface); width: 100%"
+              >
+                <p class="text"><span>50</span></p>
+              </div>
+              <span class="caption"><span>×</span></span>
+              <div
+                class="box"
+                style="background-color: rgba(8, 145, 178, 0.082); width: 100%"
+              >
+                <p class="text"><span>−0.1</span></p>
+              </div>
+              <span class="caption"><span>=</span></span>
+              <p class="text"><span>-5</span></p>
+            </div>
+          </div>
+          <div class="grid-item">
+            <div class="box" style="">
+              <div
+                class="box"
+                style="background-color: var(--color-surface); width: 100%"
+              >
+                <p class="text"><span>0</span></p>
+              </div>
+              <span class="caption"><span>×</span></span>
+              <div
+                class="box"
+                style="background-color: rgba(8, 145, 178, 0.082); width: 100%"
+              >
+                <p class="text"><span>0.3</span></p>
+              </div>
+              <span class="caption"><span>=</span></span>
+              <p class="text"><span>0</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <p class="text"><span>20 + 100 − 5 + 0</span></p>
+        <h1 class="title">
+          <span><strong>115</strong></span>
+        </h1>
+        <span class="caption"
+          ><span
+            >The dot product reduces a collection of weighted inputs to a single
+            score.</span
+          ></span
+        >
+      </div>
+      <p class="text"><span>Add a bias term:</span></p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><mi>z</mi><mo>=</mo><msup><mi>w</mi><mi>T</mi></msup
+                    ><mi>x</mi><mo>+</mo><mi>b</mi></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span
+          >This is the fundamental linear calculation underlying both linear and
+          logistic regression.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >The weight determines how a feature contributes to the score.
+          Positive weights increase it, negative weights decrease it, and
+          weights close to zero have little direct effect.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >The bias allows the model to shift its output independently of the
+          feature values.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >For your actual model, these calculations involve 784 features rather
+          than four.</span
+        >
+      </p>
+    </article>
+    <footer>
+      <a href="part-3.html">← Python for data science</a
+      ><a href="part-5.html">Logistic regression →</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>

@@ -1,11 +1,853 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Model evaluation · Pixel-to-digit</title><link rel=stylesheet href=style.css>
-<aside><a class=brand href=index.html><svg viewBox="0 0 7 7" width="29" fill="#6652c5"><path d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"/></svg>Pixel-to-digit</a>
-<label class=search><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input placeholder="Search handbook" aria-label="Search handbook"><kbd>/</kbd></label>
-<h4>Contents</h4><nav><a href="index.html" class=""><small>00</small>Introduction</a><a href="part-1.html" class=""><small>01</small>ML foundations</a><a href="part-2.html" class=""><small>02</small>Data representation</a><a href="part-3.html" class=""><small>03</small>Python for data science</a><a href="part-4.html" class=""><small>04</small>Maths and statistics</a><a href="part-5.html" class=""><small>05</small>Logistic regression</a><a href="part-6.html" class=""><small>06</small>ML workflow</a><a href="part-7.html" class=""><small>07</small>Memory and storage</a><a href="part-8.html" class="active"><small>08</small>Model evaluation</a><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a><a href="part-10.html" class=""><small>10</small>Software engineering</a><a href="part-11.html" class=""><small>11</small>Learning journey</a><a href="part-12.html" class=""><small>12</small>Interview preparation</a><a href="part-13.html" class=""><small>13</small>Knowledge map</a><a href="part-14.html" class=""><small>14</small>Final perspective</a></nav></aside>
-<header><button aria-label="Toggle contents" id=menu>☰</button> Pixel-to-digit</header>
-<main><div class=trail><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17"/></svg>Handbook <span>›</span> Model evaluation<button id=mark aria-label="Bookmark page" title="Bookmark page"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5"><path d="M4 2H16V18L10 14L4 18Z"/></svg></button></div>
-<article><h1>Model evaluation and statistical reliability</h1><p class="text"><span>The following concepts are the natural continuation of your project. We have previously discussed evaluation and error analysis, but I have not verified that you have implemented or measured all of these yet.</span></p><h2 class="title"><span><strong>34. Accuracy</strong></span></h2><p class="text"><span>Accuracy measures the proportion of predictions that are correct.</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Accuracy</mtext><mo>=</mo><mfrac><mtext>Correct predictions</mtext><mtext>Total predictions</mtext></mfrac></mrow></semantics></math></span></span></span></div><p class="text"><span>For example, if a model correctly classifies 9,200 out of 10,000 unseen images, its accuracy is 92%.</span></p><p class="text"><span>In scikit-learn:</span></p><pre><button>Copy</button><code>accuracy = pipe.score(X_test, y_test)</code></pre><p class="text"><span>Or:</span></p><pre><button>Copy</button><code>from sklearn.metrics import accuracy_score
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Model evaluation · Pixel-to-digit</title
+  ><link rel="stylesheet" href="style.css" />
+  <aside>
+    <a class="brand" href="index.html"
+      ><svg viewBox="0 0 7 7" width="29" fill="#6652c5">
+        <path
+          d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"
+        /></svg
+      >Pixel-to-digit</a
+    >
+    <label class="search"
+      ><svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+      >
+        <circle cx="8" cy="8" r="6" />
+        <path d="M13 13l5 5" /></svg
+      ><input placeholder="Search handbook" aria-label="Search handbook" /><kbd
+        >/</kbd
+      ></label
+    >
+    <h4>Contents</h4>
+    <nav>
+      <a href="index.html" class=""><small>00</small>Introduction</a
+      ><a href="part-1.html" class=""><small>01</small>ML foundations</a
+      ><a href="part-2.html" class=""><small>02</small>Data representation</a
+      ><a href="part-3.html" class=""
+        ><small>03</small>Python for data science</a
+      ><a href="part-4.html" class=""><small>04</small>Maths and statistics</a
+      ><a href="part-5.html" class=""><small>05</small>Logistic regression</a
+      ><a href="part-6.html" class=""><small>06</small>ML workflow</a
+      ><a href="part-7.html" class=""><small>07</small>Memory and storage</a
+      ><a href="part-8.html" class="active"><small>08</small>Model evaluation</a
+      ><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a
+      ><a href="part-10.html" class=""><small>10</small>Software engineering</a
+      ><a href="part-11.html" class=""><small>11</small>Learning journey</a
+      ><a href="part-12.html" class=""><small>12</small>Interview preparation</a
+      ><a href="part-13.html" class=""><small>13</small>Knowledge map</a
+      ><a href="part-14.html" class=""><small>14</small>Final perspective</a>
+    </nav>
+  </aside>
+  <header>
+    <button aria-label="Toggle contents" id="menu">☰</button> Pixel-to-digit
+  </header>
+  <main>
+    <div class="trail">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="1.5"
+      >
+        <path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17" /></svg
+      >Handbook <span>›</span> Model evaluation<button
+        id="mark"
+        aria-label="Bookmark page"
+        title="Bookmark page"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M4 2H16V18L10 14L4 18Z" />
+        </svg>
+      </button>
+    </div>
+    <article>
+      <h1>Model evaluation and statistical reliability</h1>
+      <p class="text">
+        <span
+          >The following concepts are the natural continuation of your project.
+          We have previously discussed evaluation and error analysis, but I have
+          not verified that you have implemented or measured all of these
+          yet.</span
+        >
+      </p>
+      <h2 class="title">
+        <span><strong>34. Accuracy</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >Accuracy measures the proportion of predictions that are
+          correct.</span
+        >
+      </p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><mtext>Accuracy</mtext><mo>=</mo
+                    ><mfrac
+                      ><mtext>Correct predictions</mtext
+                      ><mtext>Total predictions</mtext></mfrac
+                    ></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span
+          >For example, if a model correctly classifies 9,200 out of 10,000
+          unseen images, its accuracy is 92%.</span
+        >
+      </p>
+      <p class="text"><span>In scikit-learn:</span></p>
+      <pre><button>Copy</button><code>accuracy = pipe.score(X_test, y_test)</code></pre>
+      <p class="text"><span>Or:</span></p>
+      <pre><button>Copy</button><code>from sklearn.metrics import accuracy_score
 
 predictions = pipe.predict(X_test)
 
-accuracy = accuracy_score(y_test, predictions)</code></pre><p class="text"><span>The example of 92% is illustrative, not a measured result from Pixel-to-digit.</span></p><h3 class="title"><span><strong>Why accuracy is not always sufficient</strong></span></h3><p class="text"><span>Imagine a fraud detection dataset in which only 1% of transactions are fraudulent.</span></p><p class="text"><span>A model that predicts every transaction as legitimate will achieve 99% accuracy while detecting absolutely no fraud.</span></p><p class="text"><span>Accuracy is useful, but it must be interpreted in the context of class distributions and the consequences of different errors.</span></p><h2 class="title"><span><strong>35. Confusion matrices</strong></span></h2><p class="text"><span>A confusion matrix reveals which classes a classifier confuses with one another.</span></p><div class="box" style=""><h3 class="title"><span><strong>Example MNIST confusion matrix</strong></span></h3><img src="figure-21.svg" alt="Handbook illustration 22"><div class="row" style=""><div class="row" style=""><div class="box" style="background-color: rgb(13, 148, 136);height: 10px;width: 10px"></div><span class="caption"><span>Correct</span></span></div><div class="row" style=""><div class="box" style="background-color: rgb(217, 119, 6);height: 10px;width: 10px"></div><span class="caption"><span>Misclassified</span></span></div></div><span class="caption"><span>Synthetic example, not actual Pixel-to-digit performance.</span></span></div><p class="text"><span>The diagonal contains correctly classified observations. Off-diagonal values reveal errors.</span></p><p class="text"><span>For example, the model may frequently mistake a handwritten 4 for a 9 because those digits can have similar shapes.</span></p><p class="text"><span>This allows you to move from asking, "How accurate is my model?" to asking, "Where and why does my model fail?"</span></p><p class="text"><span>That distinction is fundamental to data science.</span></p><h2 class="title"><span><strong>36. Precision, recall and F1 score</strong></span></h2><p class="text"><span>For multiclass classification, you can evaluate each digit as the positive class against all other digits.</span></p><p class="text"><span>Suppose you are evaluating recognition of the digit 7.</span></p><div class="scroll"><table><tbody><tr class="table-row"><th class="table-cell"><p class="text"><span>Term</span></p></th><th class="table-cell"><p class="text"><span>Meaning</span></p></th></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>True positive (TP)</span></p></td><td class="table-cell"><p class="text"><span>Actual 7, predicted 7</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>False positive (FP)</span></p></td><td class="table-cell"><p class="text"><span>Not a 7, predicted 7</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>False negative (FN)</span></p></td><td class="table-cell"><p class="text"><span>Actual 7, predicted another digit</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>True negative (TN)</span></p></td><td class="table-cell"><p class="text"><span>Not a 7, predicted something other than 7</span></p></td></tr></tbody></table></div><p class="text"><span>Precision answers: when my model predicts a 7, how often is it correct?</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Precision</mtext><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></semantics></math></span></span></span></div><p class="text"><span>Recall answers: out of all the actual 7s, how many did the model identify?</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Recall</mtext><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></semantics></math></span></span></span></div><p class="text"><span>F1 combines precision and recall using their harmonic mean:</span></p><div class="math"><span><span><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mfrac><mrow><mtext>Precision</mtext><mo>×</mo><mtext>Recall</mtext></mrow><mrow><mtext>Precision</mtext><mo>+</mo><mtext>Recall</mtext></mrow></mfrac></mrow></semantics></math></span></span></span></div><section id="lab449"></section><p class="text"><span>Lowering a binary classification threshold generally increases the number of positive predictions, potentially improving recall at the expense of precision.</span></p><p class="text"><span>Increasing the threshold can reduce false positives but cause more false negatives.</span></p><p class="text"><span>Your default multiclass classifier ordinarily selects the class with the largest probability rather than applying a fixed 0.5 threshold to every class. The interactive example illustrates binary or one-versus-rest evaluation.</span></p><p class="text"><span>For multiclass metrics, you should also know:</span></p><div class="scroll"><table><tbody><tr class="table-row"><th class="table-cell"><p class="text"><span>Average</span></p></th><th class="table-cell"><p class="text"><span>Meaning</span></p></th></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Macro</span></p></td><td class="table-cell"><p class="text"><span>Calculate the metric per class, then average equally</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Weighted</span></p></td><td class="table-cell"><p class="text"><span>Average class metrics weighted by their observation counts</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Micro</span></p></td><td class="table-cell"><p class="text"><span>Aggregate classification counts before calculating the metric</span></p></td></tr></tbody></table></div><h2 class="title"><span><strong>37. Overfitting, underfitting and generalisation</strong></span></h2><p class="text"><span>The ultimate goal of machine learning is not simply to perform well on training data. It is to learn patterns that generalise to new observations.</span></p><div class="grid" style="grid-template-columns: repeat(3, minmax(0px, 1fr))"><div class="grid-item"><div class="box" style=""><img src="figure-22.svg" alt="Handbook illustration 23"><p class="text"><span>Underfitting</span></p><span class="caption"><span>Too simplistic</span></span></div></div><div class="grid-item"><div class="box" style=""><img src="figure-23.svg" alt="Handbook illustration 24"><p class="text"><span>Good fit</span></p><span class="caption"><span>Captures the pattern</span></span></div></div><div class="grid-item"><div class="box" style=""><img src="figure-24.svg" alt="Handbook illustration 25"><p class="text"><span>Overfitting</span></p><span class="caption"><span>Fits the noise</span></span></div></div></div><p class="text"><span>Underfitting occurs when a model cannot capture the underlying patterns sufficiently.</span></p><p class="text"><span>Overfitting occurs when a model adapts too closely to training observations, including noise or peculiarities that do not generalise.</span></p><div class="scroll"><table><tbody><tr class="table-row"><th class="table-cell"><p class="text"><span>Condition</span></p></th><th class="table-cell"><p class="text"><span>Training performance</span></p></th><th class="table-cell"><p class="text"><span>Test performance</span></p></th></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Underfitting</span></p></td><td class="table-cell"><p class="text"><span>Poor</span></p></td><td class="table-cell"><p class="text"><span>Poor</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Overfitting</span></p></td><td class="table-cell"><p class="text"><span>Very good</span></p></td><td class="table-cell"><p class="text"><span>Significantly worse</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Good generalisation</span></p></td><td class="table-cell"><p class="text"><span>Good</span></p></td><td class="table-cell"><p class="text"><span>Similarly good</span></p></td></tr></tbody></table></div><p class="text"><span>Your logistic regression model has linear decision boundaries. It may therefore struggle to capture some complex nonlinear relationships between pixels.</span></p><p class="text"><span>Increasing </span><code class="code"><span>max_iter</span></code><span> will not change the mathematical capacity of those decision boundaries.</span></p><p class="text"><span>This is an important distinction between improving optimisation and improving model expressiveness.</span></p><h2 class="title"><span><strong>38. Bias-variance trade-off</strong></span></h2><p class="text"><span>Bias and variance are two important sources of prediction error.</span></p><p class="text"><span class="text"><span><strong>High bias</strong></span></span><span> generally results from a model whose assumptions are too restrictive to capture the underlying relationship.</span></p><p class="text"><span class="text"><span><strong>High variance</strong></span></span><span> describes a model that is excessively sensitive to changes in its training data.</span></p><div class="box" style=""><img src="figure-25.svg" alt="Handbook illustration 26"><span class="caption"><span>Conceptual bias-variance relationship; actual curves depend on the dataset and model.</span></span></div><p class="text"><span>The aim is not necessarily to build the most sophisticated model available. It is to find a model with sufficient complexity to capture meaningful structure without becoming unnecessarily sensitive to noise.</span></p><h2 class="title"><span><strong>39. Cross-validation</strong></span></h2><p class="text"><span>Cross-validation is a more systematic way to estimate model performance and compare configurations than relying on a single validation split.</span></p><p class="text"><span>In five-fold cross-validation, the available training dataset is divided into five subsets. Each subset takes a turn being the validation set.</span></p><div class="box" style=""><div class="row" style=""><span class="caption"><span>Run </span><span>1</span></span><div class="box" style="background-color: rgb(217, 119, 6);height: 29px"><p class="text"><span>1</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>2</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>3</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>4</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>5</span></p></div></div><div class="row" style=""><span class="caption"><span>Run </span><span>2</span></span><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>1</span></p></div><div class="box" style="background-color: rgb(217, 119, 6);height: 29px"><p class="text"><span>2</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>3</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>4</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>5</span></p></div></div><div class="row" style=""><span class="caption"><span>Run </span><span>3</span></span><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>1</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>2</span></p></div><div class="box" style="background-color: rgb(217, 119, 6);height: 29px"><p class="text"><span>3</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>4</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>5</span></p></div></div><div class="row" style=""><span class="caption"><span>Run </span><span>4</span></span><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>1</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>2</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>3</span></p></div><div class="box" style="background-color: rgb(217, 119, 6);height: 29px"><p class="text"><span>4</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>5</span></p></div></div><div class="row" style=""><span class="caption"><span>Run </span><span>5</span></span><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>1</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>2</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>3</span></p></div><div class="box" style="background-color: rgb(13, 148, 136);height: 29px"><p class="text"><span>4</span></p></div><div class="box" style="background-color: rgb(217, 119, 6);height: 29px"><p class="text"><span>5</span></p></div></div><div class="row" style=""><div class="row" style=""><div class="box" style="background-color: rgb(13, 148, 136);height: 10px;width: 10px"></div><span class="caption"><span>Training</span></span></div><div class="row" style=""><div class="box" style="background-color: rgb(217, 119, 6);height: 10px;width: 10px"></div><span class="caption"><span>Validation</span></span></div></div></div><p class="text"><span>The validation scores are then aggregated to estimate performance and variability.</span></p><p class="text"><span>Your scaler should be fitted independently within each fold, which is another reason to use a pipeline.</span></p><p class="text"><span>Cross-validation is valuable when comparing hyperparameters, but it also increases training cost. Given the time you've spent trying to avoid expensive retraining, this is an engineering trade-off you should understand before applying it indiscriminately.</span></p><p class="text"><span>A separate held-out test dataset should still be reserved for final evaluation.</span></p></article><footer><a href="part-7.html">← Memory and storage</a><a href="part-9.html">Broader ML concepts →</a></footer></main><script src=app.js></script></html>
+accuracy = accuracy_score(y_test, predictions)</code></pre>
+      <p class="text">
+        <span
+          >The example of 92% is illustrative, not a measured result from
+          Pixel-to-digit.</span
+        >
+      </p>
+      <h3 class="title">
+        <span><strong>Why accuracy is not always sufficient</strong></span>
+      </h3>
+      <p class="text">
+        <span
+          >Imagine a fraud detection dataset in which only 1% of transactions
+          are fraudulent.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >A model that predicts every transaction as legitimate will achieve
+          99% accuracy while detecting absolutely no fraud.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Accuracy is useful, but it must be interpreted in the context of
+          class distributions and the consequences of different errors.</span
+        >
+      </p>
+      <h2 class="title">
+        <span><strong>35. Confusion matrices</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >A confusion matrix reveals which classes a classifier confuses with
+          one another.</span
+        >
+      </p>
+      <div class="box" style="">
+        <h3 class="title">
+          <span><strong>Example MNIST confusion matrix</strong></span>
+        </h3>
+        <img src="figure-21.svg" alt="Handbook illustration 22" />
+        <div class="row" style="">
+          <div class="row" style="">
+            <div
+              class="box"
+              style="
+                background-color: rgb(13, 148, 136);
+                height: 10px;
+                width: 10px;
+              "
+            ></div>
+            <span class="caption"><span>Correct</span></span>
+          </div>
+          <div class="row" style="">
+            <div
+              class="box"
+              style="
+                background-color: rgb(217, 119, 6);
+                height: 10px;
+                width: 10px;
+              "
+            ></div>
+            <span class="caption"><span>Misclassified</span></span>
+          </div>
+        </div>
+        <span class="caption"
+          ><span
+            >Synthetic example, not actual Pixel-to-digit performance.</span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span
+          >The diagonal contains correctly classified observations. Off-diagonal
+          values reveal errors.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >For example, the model may frequently mistake a handwritten 4 for a 9
+          because those digits can have similar shapes.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >This allows you to move from asking, "How accurate is my model?" to
+          asking, "Where and why does my model fail?"</span
+        >
+      </p>
+      <p class="text">
+        <span>That distinction is fundamental to data science.</span>
+      </p>
+      <h2 class="title">
+        <span><strong>36. Precision, recall and F1 score</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >For multiclass classification, you can evaluate each digit as the
+          positive class against all other digits.</span
+        >
+      </p>
+      <p class="text">
+        <span>Suppose you are evaluating recognition of the digit 7.</span>
+      </p>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr class="table-row">
+              <th class="table-cell">
+                <p class="text"><span>Term</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Meaning</span></p>
+              </th>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>True positive (TP)</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Actual 7, predicted 7</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>False positive (FP)</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Not a 7, predicted 7</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>False negative (FN)</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Actual 7, predicted another digit</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>True negative (TN)</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Not a 7, predicted something other than 7</span>
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text">
+        <span
+          >Precision answers: when my model predicts a 7, how often is it
+          correct?</span
+        >
+      </p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><mtext>Precision</mtext><mo>=</mo
+                    ><mfrac
+                      ><mrow><mi>T</mi><mi>P</mi></mrow
+                      ><mrow
+                        ><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi
+                        ><mi>P</mi></mrow
+                      ></mfrac
+                    ></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span
+          >Recall answers: out of all the actual 7s, how many did the model
+          identify?</span
+        >
+      </p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><mtext>Recall</mtext><mo>=</mo
+                    ><mfrac
+                      ><mrow><mi>T</mi><mi>P</mi></mrow
+                      ><mrow
+                        ><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi
+                        ><mi>N</mi></mrow
+                      ></mfrac
+                    ></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span>F1 combines precision and recall using their harmonic mean:</span>
+      </p>
+      <div class="math">
+        <span
+          ><span
+            ><span
+              ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                ><semantics
+                  ><mrow
+                    ><msub><mi>F</mi><mn>1</mn></msub
+                    ><mo>=</mo><mn>2</mn
+                    ><mfrac
+                      ><mrow
+                        ><mtext>Precision</mtext><mo>×</mo
+                        ><mtext>Recall</mtext></mrow
+                      ><mrow
+                        ><mtext>Precision</mtext><mo>+</mo
+                        ><mtext>Recall</mtext></mrow
+                      ></mfrac
+                    ></mrow
+                  ></semantics
+                ></math
+              ></span
+            ></span
+          ></span
+        >
+      </div>
+      <section id="lab449"></section>
+      <p class="text">
+        <span
+          >Lowering a binary classification threshold generally increases the
+          number of positive predictions, potentially improving recall at the
+          expense of precision.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Increasing the threshold can reduce false positives but cause more
+          false negatives.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Your default multiclass classifier ordinarily selects the class with
+          the largest probability rather than applying a fixed 0.5 threshold to
+          every class. The interactive example illustrates binary or
+          one-versus-rest evaluation.</span
+        >
+      </p>
+      <p class="text">
+        <span>For multiclass metrics, you should also know:</span>
+      </p>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr class="table-row">
+              <th class="table-cell">
+                <p class="text"><span>Average</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Meaning</span></p>
+              </th>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Macro</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Calculate the metric per class, then average equally</span
+                  >
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Weighted</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Average class metrics weighted by their observation
+                    counts</span
+                  >
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Micro</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Aggregate classification counts before calculating the
+                    metric</span
+                  >
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 class="title">
+        <span
+          ><strong
+            >37. Overfitting, underfitting and generalisation</strong
+          ></span
+        >
+      </h2>
+      <p class="text">
+        <span
+          >The ultimate goal of machine learning is not simply to perform well
+          on training data. It is to learn patterns that generalise to new
+          observations.</span
+        >
+      </p>
+      <div
+        class="grid"
+        style="grid-template-columns: repeat(3, minmax(0px, 1fr))"
+      >
+        <div class="grid-item">
+          <div class="box" style="">
+            <img src="figure-22.svg" alt="Handbook illustration 23" />
+            <p class="text"><span>Underfitting</span></p>
+            <span class="caption"><span>Too simplistic</span></span>
+          </div>
+        </div>
+        <div class="grid-item">
+          <div class="box" style="">
+            <img src="figure-23.svg" alt="Handbook illustration 24" />
+            <p class="text"><span>Good fit</span></p>
+            <span class="caption"><span>Captures the pattern</span></span>
+          </div>
+        </div>
+        <div class="grid-item">
+          <div class="box" style="">
+            <img src="figure-24.svg" alt="Handbook illustration 25" />
+            <p class="text"><span>Overfitting</span></p>
+            <span class="caption"><span>Fits the noise</span></span>
+          </div>
+        </div>
+      </div>
+      <p class="text">
+        <span
+          >Underfitting occurs when a model cannot capture the underlying
+          patterns sufficiently.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Overfitting occurs when a model adapts too closely to training
+          observations, including noise or peculiarities that do not
+          generalise.</span
+        >
+      </p>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr class="table-row">
+              <th class="table-cell">
+                <p class="text"><span>Condition</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Training performance</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Test performance</span></p>
+              </th>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Underfitting</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Poor</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Poor</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Overfitting</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Very good</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Significantly worse</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Good generalisation</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Good</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Similarly good</span></p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text">
+        <span
+          >Your logistic regression model has linear decision boundaries. It may
+          therefore struggle to capture some complex nonlinear relationships
+          between pixels.</span
+        >
+      </p>
+      <p class="text">
+        <span>Increasing </span><code class="code"><span>max_iter</span></code
+        ><span>
+          will not change the mathematical capacity of those decision
+          boundaries.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >This is an important distinction between improving optimisation and
+          improving model expressiveness.</span
+        >
+      </p>
+      <h2 class="title">
+        <span><strong>38. Bias-variance trade-off</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >Bias and variance are two important sources of prediction
+          error.</span
+        >
+      </p>
+      <p class="text">
+        <span class="text"
+          ><span><strong>High bias</strong></span></span
+        ><span>
+          generally results from a model whose assumptions are too restrictive
+          to capture the underlying relationship.</span
+        >
+      </p>
+      <p class="text">
+        <span class="text"
+          ><span><strong>High variance</strong></span></span
+        ><span>
+          describes a model that is excessively sensitive to changes in its
+          training data.</span
+        >
+      </p>
+      <div class="box" style="">
+        <img src="figure-25.svg" alt="Handbook illustration 26" /><span
+          class="caption"
+          ><span
+            >Conceptual bias-variance relationship; actual curves depend on the
+            dataset and model.</span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span
+          >The aim is not necessarily to build the most sophisticated model
+          available. It is to find a model with sufficient complexity to capture
+          meaningful structure without becoming unnecessarily sensitive to
+          noise.</span
+        >
+      </p>
+      <h2 class="title">
+        <span><strong>39. Cross-validation</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >Cross-validation is a more systematic way to estimate model
+          performance and compare configurations than relying on a single
+          validation split.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >In five-fold cross-validation, the available training dataset is
+          divided into five subsets. Each subset takes a turn being the
+          validation set.</span
+        >
+      </p>
+      <div class="box" style="">
+        <div class="row" style="">
+          <span class="caption"><span>Run </span><span>1</span></span>
+          <div
+            class="box"
+            style="background-color: rgb(217, 119, 6); height: 29px"
+          >
+            <p class="text"><span>1</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>2</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>3</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>4</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>5</span></p>
+          </div>
+        </div>
+        <div class="row" style="">
+          <span class="caption"><span>Run </span><span>2</span></span>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>1</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(217, 119, 6); height: 29px"
+          >
+            <p class="text"><span>2</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>3</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>4</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>5</span></p>
+          </div>
+        </div>
+        <div class="row" style="">
+          <span class="caption"><span>Run </span><span>3</span></span>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>1</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>2</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(217, 119, 6); height: 29px"
+          >
+            <p class="text"><span>3</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>4</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>5</span></p>
+          </div>
+        </div>
+        <div class="row" style="">
+          <span class="caption"><span>Run </span><span>4</span></span>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>1</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>2</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>3</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(217, 119, 6); height: 29px"
+          >
+            <p class="text"><span>4</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>5</span></p>
+          </div>
+        </div>
+        <div class="row" style="">
+          <span class="caption"><span>Run </span><span>5</span></span>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>1</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>2</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>3</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); height: 29px"
+          >
+            <p class="text"><span>4</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(217, 119, 6); height: 29px"
+          >
+            <p class="text"><span>5</span></p>
+          </div>
+        </div>
+        <div class="row" style="">
+          <div class="row" style="">
+            <div
+              class="box"
+              style="
+                background-color: rgb(13, 148, 136);
+                height: 10px;
+                width: 10px;
+              "
+            ></div>
+            <span class="caption"><span>Training</span></span>
+          </div>
+          <div class="row" style="">
+            <div
+              class="box"
+              style="
+                background-color: rgb(217, 119, 6);
+                height: 10px;
+                width: 10px;
+              "
+            ></div>
+            <span class="caption"><span>Validation</span></span>
+          </div>
+        </div>
+      </div>
+      <p class="text">
+        <span
+          >The validation scores are then aggregated to estimate performance and
+          variability.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Your scaler should be fitted independently within each fold, which is
+          another reason to use a pipeline.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Cross-validation is valuable when comparing hyperparameters, but it
+          also increases training cost. Given the time you've spent trying to
+          avoid expensive retraining, this is an engineering trade-off you
+          should understand before applying it indiscriminately.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >A separate held-out test dataset should still be reserved for final
+          evaluation.</span
+        >
+      </p>
+    </article>
+    <footer>
+      <a href="part-7.html">← Memory and storage</a
+      ><a href="part-9.html">Broader ML concepts →</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>

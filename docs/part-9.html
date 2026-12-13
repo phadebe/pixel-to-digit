@@ -1,7 +1,469 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Broader ML concepts · Pixel-to-digit</title><link rel=stylesheet href=style.css>
-<aside><a class=brand href=index.html><svg viewBox="0 0 7 7" width="29" fill="#6652c5"><path d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"/></svg>Pixel-to-digit</a>
-<label class=search><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input placeholder="Search handbook" aria-label="Search handbook"><kbd>/</kbd></label>
-<h4>Contents</h4><nav><a href="index.html" class=""><small>00</small>Introduction</a><a href="part-1.html" class=""><small>01</small>ML foundations</a><a href="part-2.html" class=""><small>02</small>Data representation</a><a href="part-3.html" class=""><small>03</small>Python for data science</a><a href="part-4.html" class=""><small>04</small>Maths and statistics</a><a href="part-5.html" class=""><small>05</small>Logistic regression</a><a href="part-6.html" class=""><small>06</small>ML workflow</a><a href="part-7.html" class=""><small>07</small>Memory and storage</a><a href="part-8.html" class=""><small>08</small>Model evaluation</a><a href="part-9.html" class="active"><small>09</small>Broader ML concepts</a><a href="part-10.html" class=""><small>10</small>Software engineering</a><a href="part-11.html" class=""><small>11</small>Learning journey</a><a href="part-12.html" class=""><small>12</small>Interview preparation</a><a href="part-13.html" class=""><small>13</small>Knowledge map</a><a href="part-14.html" class=""><small>14</small>Final perspective</a></nav></aside>
-<header><button aria-label="Toggle contents" id=menu>☰</button> Pixel-to-digit</header>
-<main><div class=trail><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17"/></svg>Handbook <span>›</span> Broader ML concepts<button id=mark aria-label="Bookmark page" title="Bookmark page"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5"><path d="M4 2H16V18L10 14L4 18Z"/></svg></button></div>
-<article><h1>Broader machine learning knowledge</h1><h2 class="title"><span><strong>40. Why logistic regression is a good starting model</strong></span></h2><p class="text"><span>A baseline is a relatively simple model against which more sophisticated approaches can be compared.</span></p><p class="text"><span>Logistic regression is a useful baseline because it is relatively interpretable, mathematically grounded, compact, efficient during inference and straightforward to evaluate.</span></p><p class="text"><span>You should understand how alternative models differ from yours.</span></p><div class="scroll"><table><tbody><tr class="table-row"><th class="table-cell"><p class="text"><span>Algorithm</span></p></th><th class="table-cell"><p class="text"><span>Fundamental mechanism</span></p></th></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Logistic regression</span></p></td><td class="table-cell"><p class="text"><span>Weighted linear scores converted into class probabilities</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>K-nearest neighbours</span></p></td><td class="table-cell"><p class="text"><span>Classification based on nearby training observations</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Decision tree</span></p></td><td class="table-cell"><p class="text"><span>Hierarchy of feature-based decisions</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Random forest</span></p></td><td class="table-cell"><p class="text"><span>Ensemble of decision trees</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Support vector machine</span></p></td><td class="table-cell"><p class="text"><span>Finds separating boundaries with large margins</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Naive Bayes</span></p></td><td class="table-cell"><p class="text"><span>Uses Bayes' theorem with conditional independence assumptions</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Neural network</span></p></td><td class="table-cell"><p class="text"><span>Learns compositions of parameterised transformations</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Convolutional neural network</span></p></td><td class="table-cell"><p class="text"><span>Learns spatially structured features using filters</span></p></td></tr></tbody></table></div><p class="text"><span>The following comparison is particularly relevant for MNIST.</span></p><div class="box" style=""><div class="row" style=""><div class="box" style="width: 100px"><img src="figure-26.svg" alt="Handbook illustration 27"></div><div class="box" style=""><p class="text"><span class="text"><span><strong>Logistic regression</strong></span></span></p><p class="text"><span>Directly maps input pixel values to class scores using learned linear weights.</span></p><span class="caption"><span>Your current approach</span></span></div></div><div class="divider"></div><div class="row" style=""><div class="box" style="width: 100px"><img src="figure-27.svg" alt="Handbook illustration 28"></div><div class="box" style=""><p class="text"><span class="text"><span><strong>Convolutional neural network</strong></span></span></p><p class="text"><span>Learns local visual structures such as strokes, curves and increasingly complex patterns.</span></p><span class="caption"><span>Potential future comparison</span></span></div></div></div><p class="text"><span>Flattening does not destroy the pixel values, and you can reconstruct the original spatial arrangement from them. However, ordinary logistic regression does not explicitly exploit the two-dimensional neighbourhood structure of an image in the same way a CNN does.</span></p><p class="text"><span>A strong project extension would be comparing the accuracy, training time, inference time and artifact size of different classifiers using the same evaluation methodology.</span></p><p class="text"><span>That would transform the project from a classification demonstration into a genuine comparative data science experiment.</span></p><h2 class="title"><span><strong>41. Feature engineering and dimensionality reduction</strong></span></h2><p class="text"><span>Feature engineering is the process of transforming raw data into representations that make useful patterns easier for a model to learn.</span></p><p class="text"><span>Potential image features could include the number of active pixels, centre of mass, image symmetry, stroke orientation and bounding-box proportions.</span></p><p class="text"><span>Dimensionality reduction attempts to represent data using fewer features.</span></p><p class="text"><span>Principal Component Analysis (PCA), for example, finds orthogonal directions of maximum variance in centred data.</span></p><p class="text"><span>You might transform 784 original pixel features into 100 principal components.</span></p><div class="box" style=""><img src="figure-28.svg" alt="Handbook illustration 29"><span class="caption"><span>Simplified dimensionality reduction by projecting data onto a principal direction.</span></span></div><p class="text"><span>Unlike standardisation, dimensionality reduction actually changes the number of features and may discard some information.</span></p><p class="text"><span>PCA does not guarantee that the retained directions are the most useful for classification because it focuses on variance, not class labels.</span></p><h2 class="title"><span><strong>42. The curse of dimensionality</strong></span></h2><p class="text"><span>As the number of features increases, the volume of the feature space increases dramatically.</span></p><p class="text"><span>For example, imagine dividing every feature into ten possible intervals.</span></p><div class="scroll"><table><tbody><tr class="table-row"><th class="table-cell"><p class="text"><span>Dimensions</span></p></th><th class="table-cell"><p class="text"><span>Possible combinations</span></p></th></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>1</span></p></td><td class="table-cell"><p class="text"><span>10</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>2</span></p></td><td class="table-cell"><p class="text"><span>100</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>3</span></p></td><td class="table-cell"><p class="text"><span>1,000</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>10</span></p></td><td class="table-cell"><p class="text"><span class="math"><span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>10</mn></msup></mrow></semantics></math></span></span></span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>784</span></p></td><td class="table-cell"><p class="text"><span class="math"><span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>784</mn></msup></mrow></semantics></math></span></span></span></p></td></tr></tbody></table></div><p class="text"><span>A finite dataset becomes increasingly sparse relative to the size of the possible feature space.</span></p><p class="text"><span>This can make distance-based learning, density estimation and generalisation more difficult.</span></p><p class="text"><span>Fortunately, real handwritten images do not occupy every possible combination of 784 pixel intensities. They contain meaningful structure and correlations, which machine learning algorithms can exploit.</span></p></article><footer><a href="part-8.html">← Model evaluation</a><a href="part-10.html">Software engineering →</a></footer></main><script src=app.js></script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Broader ML concepts · Pixel-to-digit</title
+  ><link rel="stylesheet" href="style.css" />
+  <aside>
+    <a class="brand" href="index.html"
+      ><svg viewBox="0 0 7 7" width="29" fill="#6652c5">
+        <path
+          d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"
+        /></svg
+      >Pixel-to-digit</a
+    >
+    <label class="search"
+      ><svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+      >
+        <circle cx="8" cy="8" r="6" />
+        <path d="M13 13l5 5" /></svg
+      ><input placeholder="Search handbook" aria-label="Search handbook" /><kbd
+        >/</kbd
+      ></label
+    >
+    <h4>Contents</h4>
+    <nav>
+      <a href="index.html" class=""><small>00</small>Introduction</a
+      ><a href="part-1.html" class=""><small>01</small>ML foundations</a
+      ><a href="part-2.html" class=""><small>02</small>Data representation</a
+      ><a href="part-3.html" class=""
+        ><small>03</small>Python for data science</a
+      ><a href="part-4.html" class=""><small>04</small>Maths and statistics</a
+      ><a href="part-5.html" class=""><small>05</small>Logistic regression</a
+      ><a href="part-6.html" class=""><small>06</small>ML workflow</a
+      ><a href="part-7.html" class=""><small>07</small>Memory and storage</a
+      ><a href="part-8.html" class=""><small>08</small>Model evaluation</a
+      ><a href="part-9.html" class="active"
+        ><small>09</small>Broader ML concepts</a
+      ><a href="part-10.html" class=""><small>10</small>Software engineering</a
+      ><a href="part-11.html" class=""><small>11</small>Learning journey</a
+      ><a href="part-12.html" class=""><small>12</small>Interview preparation</a
+      ><a href="part-13.html" class=""><small>13</small>Knowledge map</a
+      ><a href="part-14.html" class=""><small>14</small>Final perspective</a>
+    </nav>
+  </aside>
+  <header>
+    <button aria-label="Toggle contents" id="menu">☰</button> Pixel-to-digit
+  </header>
+  <main>
+    <div class="trail">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="1.5"
+      >
+        <path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17" /></svg
+      >Handbook <span>›</span> Broader ML concepts<button
+        id="mark"
+        aria-label="Bookmark page"
+        title="Bookmark page"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M4 2H16V18L10 14L4 18Z" />
+        </svg>
+      </button>
+    </div>
+    <article>
+      <h1>Broader machine learning knowledge</h1>
+      <h2 class="title">
+        <span
+          ><strong
+            >40. Why logistic regression is a good starting model</strong
+          ></span
+        >
+      </h2>
+      <p class="text">
+        <span
+          >A baseline is a relatively simple model against which more
+          sophisticated approaches can be compared.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Logistic regression is a useful baseline because it is relatively
+          interpretable, mathematically grounded, compact, efficient during
+          inference and straightforward to evaluate.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >You should understand how alternative models differ from yours.</span
+        >
+      </p>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr class="table-row">
+              <th class="table-cell">
+                <p class="text"><span>Algorithm</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Fundamental mechanism</span></p>
+              </th>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Logistic regression</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Weighted linear scores converted into class
+                    probabilities</span
+                  >
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>K-nearest neighbours</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Classification based on nearby training observations</span
+                  >
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Decision tree</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Hierarchy of feature-based decisions</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Random forest</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Ensemble of decision trees</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Support vector machine</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Finds separating boundaries with large margins</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Naive Bayes</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Uses Bayes' theorem with conditional independence
+                    assumptions</span
+                  >
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Neural network</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Learns compositions of parameterised transformations</span
+                  >
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Convolutional neural network</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Learns spatially structured features using filters</span
+                  >
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text">
+        <span
+          >The following comparison is particularly relevant for MNIST.</span
+        >
+      </p>
+      <div class="box" style="">
+        <div class="row" style="">
+          <div class="box" style="width: 100px">
+            <img src="figure-26.svg" alt="Handbook illustration 27" />
+          </div>
+          <div class="box" style="">
+            <p class="text">
+              <span class="text"
+                ><span><strong>Logistic regression</strong></span></span
+              >
+            </p>
+            <p class="text">
+              <span
+                >Directly maps input pixel values to class scores using learned
+                linear weights.</span
+              >
+            </p>
+            <span class="caption"><span>Your current approach</span></span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="row" style="">
+          <div class="box" style="width: 100px">
+            <img src="figure-27.svg" alt="Handbook illustration 28" />
+          </div>
+          <div class="box" style="">
+            <p class="text">
+              <span class="text"
+                ><span
+                  ><strong>Convolutional neural network</strong></span
+                ></span
+              >
+            </p>
+            <p class="text">
+              <span
+                >Learns local visual structures such as strokes, curves and
+                increasingly complex patterns.</span
+              >
+            </p>
+            <span class="caption"
+              ><span>Potential future comparison</span></span
+            >
+          </div>
+        </div>
+      </div>
+      <p class="text">
+        <span
+          >Flattening does not destroy the pixel values, and you can reconstruct
+          the original spatial arrangement from them. However, ordinary logistic
+          regression does not explicitly exploit the two-dimensional
+          neighbourhood structure of an image in the same way a CNN does.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >A strong project extension would be comparing the accuracy, training
+          time, inference time and artifact size of different classifiers using
+          the same evaluation methodology.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >That would transform the project from a classification demonstration
+          into a genuine comparative data science experiment.</span
+        >
+      </p>
+      <h2 class="title">
+        <span
+          ><strong
+            >41. Feature engineering and dimensionality reduction</strong
+          ></span
+        >
+      </h2>
+      <p class="text">
+        <span
+          >Feature engineering is the process of transforming raw data into
+          representations that make useful patterns easier for a model to
+          learn.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Potential image features could include the number of active pixels,
+          centre of mass, image symmetry, stroke orientation and bounding-box
+          proportions.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Dimensionality reduction attempts to represent data using fewer
+          features.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Principal Component Analysis (PCA), for example, finds orthogonal
+          directions of maximum variance in centred data.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >You might transform 784 original pixel features into 100 principal
+          components.</span
+        >
+      </p>
+      <div class="box" style="">
+        <img src="figure-28.svg" alt="Handbook illustration 29" /><span
+          class="caption"
+          ><span
+            >Simplified dimensionality reduction by projecting data onto a
+            principal direction.</span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span
+          >Unlike standardisation, dimensionality reduction actually changes the
+          number of features and may discard some information.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >PCA does not guarantee that the retained directions are the most
+          useful for classification because it focuses on variance, not class
+          labels.</span
+        >
+      </p>
+      <h2 class="title">
+        <span><strong>42. The curse of dimensionality</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >As the number of features increases, the volume of the feature space
+          increases dramatically.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >For example, imagine dividing every feature into ten possible
+          intervals.</span
+        >
+      </p>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr class="table-row">
+              <th class="table-cell">
+                <p class="text"><span>Dimensions</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Possible combinations</span></p>
+              </th>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>1</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>10</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>2</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>100</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>3</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>1,000</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>10</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span class="math"
+                    ><span
+                      ><span
+                        ><math xmlns="http://www.w3.org/1998/Math/MathML"
+                          ><semantics
+                            ><mrow
+                              ><msup><mn>10</mn><mn>10</mn></msup></mrow
+                            ></semantics
+                          ></math
+                        ></span
+                      ></span
+                    ></span
+                  >
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>784</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span class="math"
+                    ><span
+                      ><span
+                        ><math xmlns="http://www.w3.org/1998/Math/MathML"
+                          ><semantics
+                            ><mrow
+                              ><msup><mn>10</mn><mn>784</mn></msup></mrow
+                            ></semantics
+                          ></math
+                        ></span
+                      ></span
+                    ></span
+                  >
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text">
+        <span
+          >A finite dataset becomes increasingly sparse relative to the size of
+          the possible feature space.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >This can make distance-based learning, density estimation and
+          generalisation more difficult.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Fortunately, real handwritten images do not occupy every possible
+          combination of 784 pixel intensities. They contain meaningful
+          structure and correlations, which machine learning algorithms can
+          exploit.</span
+        >
+      </p>
+    </article>
+    <footer>
+      <a href="part-8.html">← Model evaluation</a
+      ><a href="part-10.html">Software engineering →</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>

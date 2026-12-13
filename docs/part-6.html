@@ -1,10 +1,96 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>ML workflow · Pixel-to-digit</title><link rel=stylesheet href=style.css>
-<aside><a class=brand href=index.html><svg viewBox="0 0 7 7" width="29" fill="#6652c5"><path d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"/></svg>Pixel-to-digit</a>
-<label class=search><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input placeholder="Search handbook" aria-label="Search handbook"><kbd>/</kbd></label>
-<h4>Contents</h4><nav><a href="index.html" class=""><small>00</small>Introduction</a><a href="part-1.html" class=""><small>01</small>ML foundations</a><a href="part-2.html" class=""><small>02</small>Data representation</a><a href="part-3.html" class=""><small>03</small>Python for data science</a><a href="part-4.html" class=""><small>04</small>Maths and statistics</a><a href="part-5.html" class=""><small>05</small>Logistic regression</a><a href="part-6.html" class="active"><small>06</small>ML workflow</a><a href="part-7.html" class=""><small>07</small>Memory and storage</a><a href="part-8.html" class=""><small>08</small>Model evaluation</a><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a><a href="part-10.html" class=""><small>10</small>Software engineering</a><a href="part-11.html" class=""><small>11</small>Learning journey</a><a href="part-12.html" class=""><small>12</small>Interview preparation</a><a href="part-13.html" class=""><small>13</small>Knowledge map</a><a href="part-14.html" class=""><small>14</small>Final perspective</a></nav></aside>
-<header><button aria-label="Toggle contents" id=menu>☰</button> Pixel-to-digit</header>
-<main><div class=trail><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17"/></svg>Handbook <span>›</span> ML workflow<button id=mark aria-label="Bookmark page" title="Bookmark page"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5"><path d="M4 2H16V18L10 14L4 18Z"/></svg></button></div>
-<article><h1>Building a reliable machine learning workflow</h1><h2 class="title"><span><strong>26. The machine learning pipeline</strong></span></h2><p class="text"><span>You encountered pipelines when combining </span><code class="code"><span>StandardScaler</span></code><span> and </span><code class="code"><span>LogisticRegression</span></code><span>.</span></p><pre><button>Copy</button><code>from sklearn.pipeline import make_pipeline
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>ML workflow · Pixel-to-digit</title
+  ><link rel="stylesheet" href="style.css" />
+  <aside>
+    <a class="brand" href="index.html"
+      ><svg viewBox="0 0 7 7" width="29" fill="#6652c5">
+        <path
+          d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"
+        /></svg
+      >Pixel-to-digit</a
+    >
+    <label class="search"
+      ><svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+      >
+        <circle cx="8" cy="8" r="6" />
+        <path d="M13 13l5 5" /></svg
+      ><input placeholder="Search handbook" aria-label="Search handbook" /><kbd
+        >/</kbd
+      ></label
+    >
+    <h4>Contents</h4>
+    <nav>
+      <a href="index.html" class=""><small>00</small>Introduction</a
+      ><a href="part-1.html" class=""><small>01</small>ML foundations</a
+      ><a href="part-2.html" class=""><small>02</small>Data representation</a
+      ><a href="part-3.html" class=""
+        ><small>03</small>Python for data science</a
+      ><a href="part-4.html" class=""><small>04</small>Maths and statistics</a
+      ><a href="part-5.html" class=""><small>05</small>Logistic regression</a
+      ><a href="part-6.html" class="active"><small>06</small>ML workflow</a
+      ><a href="part-7.html" class=""><small>07</small>Memory and storage</a
+      ><a href="part-8.html" class=""><small>08</small>Model evaluation</a
+      ><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a
+      ><a href="part-10.html" class=""><small>10</small>Software engineering</a
+      ><a href="part-11.html" class=""><small>11</small>Learning journey</a
+      ><a href="part-12.html" class=""><small>12</small>Interview preparation</a
+      ><a href="part-13.html" class=""><small>13</small>Knowledge map</a
+      ><a href="part-14.html" class=""><small>14</small>Final perspective</a>
+    </nav>
+  </aside>
+  <header>
+    <button aria-label="Toggle contents" id="menu">☰</button> Pixel-to-digit
+  </header>
+  <main>
+    <div class="trail">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="1.5"
+      >
+        <path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17" /></svg
+      >Handbook <span>›</span> ML workflow<button
+        id="mark"
+        aria-label="Bookmark page"
+        title="Bookmark page"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M4 2H16V18L10 14L4 18Z" />
+        </svg>
+      </button>
+    </div>
+    <article>
+      <h1>Building a reliable machine learning workflow</h1>
+      <h2 class="title">
+        <span><strong>26. The machine learning pipeline</strong></span>
+      </h2>
+      <p class="text">
+        <span>You encountered pipelines when combining </span
+        ><code class="code"><span>StandardScaler</span></code
+        ><span> and </span
+        ><code class="code"><span>LogisticRegression</span></code
+        ><span>.</span>
+      </p>
+      <pre><button>Copy</button><code>from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 
@@ -14,14 +100,328 @@ pipe = make_pipeline(
         solver=&quot;lbfgs&quot;,
         max_iter=1000
     )
-)</code></pre><p class="text"><span>A pipeline chains preprocessing operations and a final estimator into one reusable object.</span></p><div class="box" style=""><h3 class="title"><span><strong>Your pipeline during training</strong></span></h3><div class="box" style="background-color: var(--color-surface)"><p class="text"><span>Raw training data</span></p><span class="caption"><span>X_train, y_train</span></span></div><div class="row" style=""></div><div class="box" style="background-color: rgba(8, 145, 178, 0.082)"><p class="text"><span>StandardScaler</span></p><span class="caption"><span>Learn means and variances, transform X</span></span></div><div class="row" style=""></div><div class="box" style="background-color: rgba(124, 58, 237, 0.082)"><p class="text"><span>LogisticRegression</span></p><span class="caption"><span>Optimise coefficients and intercepts</span></span></div><div class="row" style=""></div><div class="box" style="background-color: rgba(13, 148, 136, 0.082)"><p class="text"><span>Fitted pipeline</span></p><span class="caption"><span>Preprocessing state + classifier parameters</span></span></div></div><p class="text"><span>When you call:</span></p><pre><button>Copy</button><code>pipe.fit(X_train, y_train)</code></pre><p class="text"><span>The pipeline fits the scaler, transforms the training data and fits the classifier using the transformed data.</span></p><p class="text"><span>When you call:</span></p><pre><button>Copy</button><code>pipe.predict(X_test)</code></pre><p class="text"><span>The pipeline automatically transforms the test data using the already learned scaling statistics and then generates predictions.</span></p><p class="text"><span>One of your earlier difficulties involved attempting to use a separate model object rather than the fitted pipeline.</span></p><p class="text"><span>Understanding which object owns the learned state is important both in machine learning and object-oriented programming.</span></p><h2 class="title"><span><strong>27. The scikit-learn estimator interface</strong></span></h2><p class="text"><span>Scikit-learn provides a consistent interface across many statistical and machine learning algorithms.</span></p><div class="scroll"><table><tbody><tr class="table-row"><th class="table-cell"><p class="text"><span>Method</span></p></th><th class="table-cell"><p class="text"><span>Purpose</span></p></th></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>fit()</span></code></p></td><td class="table-cell"><p class="text"><span>Learn parameters from data</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>transform()</span></code></p></td><td class="table-cell"><p class="text"><span>Transform data using fitted state</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>fit_transform()</span></code></p></td><td class="table-cell"><p class="text"><span>Fit and then transform data</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>predict()</span></code></p></td><td class="table-cell"><p class="text"><span>Generate predicted labels or values</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>predict_proba()</span></code></p></td><td class="table-cell"><p class="text"><span>Generate estimated class probabilities</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>score()</span></code></p></td><td class="table-cell"><p class="text"><span>Calculate the estimator's default score</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>get_params()</span></code></p></td><td class="table-cell"><p class="text"><span>Inspect configuration parameters</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>set_params()</span></code></p></td><td class="table-cell"><p class="text"><span>Modify configuration parameters</span></p></td></tr></tbody></table></div><p class="text"><span>An important naming convention in scikit-learn is that fitted attributes typically end with an underscore.</span></p><pre><button>Copy</button><code>classifier.coef_
+)</code></pre>
+      <p class="text">
+        <span
+          >A pipeline chains preprocessing operations and a final estimator into
+          one reusable object.</span
+        >
+      </p>
+      <div class="box" style="">
+        <h3 class="title">
+          <span><strong>Your pipeline during training</strong></span>
+        </h3>
+        <div class="box" style="background-color: var(--color-surface)">
+          <p class="text"><span>Raw training data</span></p>
+          <span class="caption"><span>X_train, y_train</span></span>
+        </div>
+        <div class="row" style=""></div>
+        <div class="box" style="background-color: rgba(8, 145, 178, 0.082)">
+          <p class="text"><span>StandardScaler</span></p>
+          <span class="caption"
+            ><span>Learn means and variances, transform X</span></span
+          >
+        </div>
+        <div class="row" style=""></div>
+        <div class="box" style="background-color: rgba(124, 58, 237, 0.082)">
+          <p class="text"><span>LogisticRegression</span></p>
+          <span class="caption"
+            ><span>Optimise coefficients and intercepts</span></span
+          >
+        </div>
+        <div class="row" style=""></div>
+        <div class="box" style="background-color: rgba(13, 148, 136, 0.082)">
+          <p class="text"><span>Fitted pipeline</span></p>
+          <span class="caption"
+            ><span>Preprocessing state + classifier parameters</span></span
+          >
+        </div>
+      </div>
+      <p class="text"><span>When you call:</span></p>
+      <pre><button>Copy</button><code>pipe.fit(X_train, y_train)</code></pre>
+      <p class="text">
+        <span
+          >The pipeline fits the scaler, transforms the training data and fits
+          the classifier using the transformed data.</span
+        >
+      </p>
+      <p class="text"><span>When you call:</span></p>
+      <pre><button>Copy</button><code>pipe.predict(X_test)</code></pre>
+      <p class="text">
+        <span
+          >The pipeline automatically transforms the test data using the already
+          learned scaling statistics and then generates predictions.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >One of your earlier difficulties involved attempting to use a
+          separate model object rather than the fitted pipeline.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Understanding which object owns the learned state is important both
+          in machine learning and object-oriented programming.</span
+        >
+      </p>
+      <h2 class="title">
+        <span><strong>27. The scikit-learn estimator interface</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >Scikit-learn provides a consistent interface across many statistical
+          and machine learning algorithms.</span
+        >
+      </p>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr class="table-row">
+              <th class="table-cell">
+                <p class="text"><span>Method</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Purpose</span></p>
+              </th>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>fit()</span></code>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Learn parameters from data</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>transform()</span></code>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Transform data using fitted state</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>fit_transform()</span></code>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Fit and then transform data</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>predict()</span></code>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Generate predicted labels or values</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>predict_proba()</span></code>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Generate estimated class probabilities</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>score()</span></code>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Calculate the estimator's default score</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>get_params()</span></code>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Inspect configuration parameters</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>set_params()</span></code>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Modify configuration parameters</span></p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text">
+        <span
+          >An important naming convention in scikit-learn is that fitted
+          attributes typically end with an underscore.</span
+        >
+      </p>
+      <pre><button>Copy</button><code>classifier.coef_
 classifier.intercept_
 classifier.classes_
 classifier.n_iter_
 
 scaler.mean_
 scaler.var_
-scaler.scale_</code></pre><p class="text"><span>These attributes generally become available after fitting the estimator.</span></p><p class="text"><span>This common interface means you can experiment with a different classifier without redesigning your entire application.</span></p><p class="text"><span>That is an example of abstraction and polymorphism in practical Python development.</span></p><h2 class="title"><span><strong>28. Training, validation and testing datasets</strong></span></h2><p class="text"><span>A machine learning model must be evaluated on observations that it did not use to learn its parameters.</span></p><p class="text"><span>Otherwise, you cannot determine whether it generalises to unseen data.</span></p><div class="box" style=""><h3 class="title"><span><strong>Illustrative 70/15/15 split</strong></span></h3><div class="row" style="height: 40px"><div class="box" style="background-color: rgb(13, 148, 136);width: 70%"><p class="text"><span>70%</span></p></div><div class="box" style="background-color: rgb(8, 145, 178);width: 15%"><p class="text"><span>15%</span></p></div><div class="box" style="background-color: rgb(124, 58, 237);width: 15%"><p class="text"><span>15%</span></p></div></div><div class="row" style=""><div class="box" style="background-color: rgb(13, 148, 136);height: 11px;width: 11px"></div><div class="box" style=""><p class="text"><span class="text"><span><strong>Training — 49,000</strong></span></span></p><span class="caption"><span>Learn model parameters.</span></span></div></div><div class="row" style=""><div class="box" style="background-color: rgb(8, 145, 178);height: 11px;width: 11px"></div><div class="box" style=""><p class="text"><span class="text"><span><strong>Validation — 10,500</strong></span></span></p><span class="caption"><span>Compare models and tune hyperparameters.</span></span></div></div><div class="row" style=""><div class="box" style="background-color: rgb(124, 58, 237);height: 11px;width: 11px"></div><div class="box" style=""><p class="text"><span class="text"><span><strong>Testing — 10,500</strong></span></span></p><span class="caption"><span>Estimate final performance on unseen data.</span></span></div></div><span class="caption"><span>This split is illustrative, not a claim about your current configuration.</span></span></div><p class="text"><span>You have already used </span><code class="code"><span>train_test_split()</span></code><span>.</span></p><pre><button>Copy</button><code>from sklearn.model_selection import train_test_split
+scaler.scale_</code></pre>
+      <p class="text">
+        <span
+          >These attributes generally become available after fitting the
+          estimator.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >This common interface means you can experiment with a different
+          classifier without redesigning your entire application.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >That is an example of abstraction and polymorphism in practical
+          Python development.</span
+        >
+      </p>
+      <h2 class="title">
+        <span
+          ><strong>28. Training, validation and testing datasets</strong></span
+        >
+      </h2>
+      <p class="text">
+        <span
+          >A machine learning model must be evaluated on observations that it
+          did not use to learn its parameters.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Otherwise, you cannot determine whether it generalises to unseen
+          data.</span
+        >
+      </p>
+      <div class="box" style="">
+        <h3 class="title">
+          <span><strong>Illustrative 70/15/15 split</strong></span>
+        </h3>
+        <div class="row" style="height: 40px">
+          <div
+            class="box"
+            style="background-color: rgb(13, 148, 136); width: 70%"
+          >
+            <p class="text"><span>70%</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(8, 145, 178); width: 15%"
+          >
+            <p class="text"><span>15%</span></p>
+          </div>
+          <div
+            class="box"
+            style="background-color: rgb(124, 58, 237); width: 15%"
+          >
+            <p class="text"><span>15%</span></p>
+          </div>
+        </div>
+        <div class="row" style="">
+          <div
+            class="box"
+            style="
+              background-color: rgb(13, 148, 136);
+              height: 11px;
+              width: 11px;
+            "
+          ></div>
+          <div class="box" style="">
+            <p class="text">
+              <span class="text"
+                ><span><strong>Training — 49,000</strong></span></span
+              >
+            </p>
+            <span class="caption"><span>Learn model parameters.</span></span>
+          </div>
+        </div>
+        <div class="row" style="">
+          <div
+            class="box"
+            style="
+              background-color: rgb(8, 145, 178);
+              height: 11px;
+              width: 11px;
+            "
+          ></div>
+          <div class="box" style="">
+            <p class="text">
+              <span class="text"
+                ><span><strong>Validation — 10,500</strong></span></span
+              >
+            </p>
+            <span class="caption"
+              ><span>Compare models and tune hyperparameters.</span></span
+            >
+          </div>
+        </div>
+        <div class="row" style="">
+          <div
+            class="box"
+            style="
+              background-color: rgb(124, 58, 237);
+              height: 11px;
+              width: 11px;
+            "
+          ></div>
+          <div class="box" style="">
+            <p class="text">
+              <span class="text"
+                ><span><strong>Testing — 10,500</strong></span></span
+              >
+            </p>
+            <span class="caption"
+              ><span>Estimate final performance on unseen data.</span></span
+            >
+          </div>
+        </div>
+        <span class="caption"
+          ><span
+            >This split is illustrative, not a claim about your current
+            configuration.</span
+          ></span
+        >
+      </div>
+      <p class="text">
+        <span>You have already used </span
+        ><code class="code"><span>train_test_split()</span></code
+        ><span>.</span>
+      </p>
+      <pre><button>Copy</button><code>from sklearn.model_selection import train_test_split
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -29,13 +429,97 @@ X_train, X_test, y_train, y_test = train_test_split(
     test_size=0.2,
     random_state=42,
     stratify=y
-)</code></pre><p class="text"><span>The example above uses an 80/20 split.</span></p><p class="text"><code class="code"><span>random_state</span></code><span> makes the random splitting process reproducible.</span></p><p class="text"><code class="code"><span>stratify=y</span></code><span> approximately preserves the proportion of each digit class across the resulting datasets.</span></p><p class="text"><span>For example, if roughly 11% of your dataset contains the digit 1, stratification attempts to preserve that proportion in both subsets.</span></p><h2 class="title"><span><strong>29. Data leakage</strong></span></h2><p class="text"><span>Data leakage occurs when information that should be unavailable during training influences the training process.</span></p><p class="text"><span>An especially relevant example in your project would be scaling the entire dataset before splitting it.</span></p><p class="text"><span>Incorrect approach:</span></p><pre><button>Copy</button><code>X = scaler.fit_transform(X)
+)</code></pre>
+      <p class="text"><span>The example above uses an 80/20 split.</span></p>
+      <p class="text">
+        <code class="code"><span>random_state</span></code
+        ><span> makes the random splitting process reproducible.</span>
+      </p>
+      <p class="text">
+        <code class="code"><span>stratify=y</span></code
+        ><span>
+          approximately preserves the proportion of each digit class across the
+          resulting datasets.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >For example, if roughly 11% of your dataset contains the digit 1,
+          stratification attempts to preserve that proportion in both
+          subsets.</span
+        >
+      </p>
+      <h2 class="title">
+        <span><strong>29. Data leakage</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >Data leakage occurs when information that should be unavailable
+          during training influences the training process.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >An especially relevant example in your project would be scaling the
+          entire dataset before splitting it.</span
+        >
+      </p>
+      <p class="text"><span>Incorrect approach:</span></p>
+      <pre><button>Copy</button><code>X = scaler.fit_transform(X)
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y
-)</code></pre><p class="text"><span>Here, the scaler learns statistical properties from both the training and test observations.</span></p><p class="text"><span>Correct approach:</span></p><pre><button>Copy</button><code>X_train, X_test, y_train, y_test = train_test_split(
+)</code></pre>
+      <p class="text">
+        <span
+          >Here, the scaler learns statistical properties from both the training
+          and test observations.</span
+        >
+      </p>
+      <p class="text"><span>Correct approach:</span></p>
+      <pre><button>Copy</button><code>X_train, X_test, y_train, y_test = train_test_split(
     X, y
 )
 
 pipe.fit(X_train, y_train)
-pipe.predict(X_test)</code></pre><div class="box" style=""><h3 class="title"><span><strong>Leaky workflow</strong></span></h3><img src="figure-19.svg" alt="Handbook illustration 20"><div class="divider"></div><h3 class="title"><span><strong>Correct workflow</strong></span></h3><img src="figure-20.svg" alt="Handbook illustration 21"></div><p class="text"><span>The general rule is that any transformation which learns information from the data should be fitted using only the appropriate training subset.</span></p><p class="text"><span>Pipelines help enforce this separation, especially when performing cross-validation.</span></p><p class="text"><span>Data leakage is a particularly valuable interview topic because a model can appear highly accurate while being fundamentally unreliable.</span></p></article><footer><a href="part-5.html">← Logistic regression</a><a href="part-7.html">Memory and storage →</a></footer></main><script src=app.js></script></html>
+pipe.predict(X_test)</code></pre>
+      <div class="box" style="">
+        <h3 class="title">
+          <span><strong>Leaky workflow</strong></span>
+        </h3>
+        <img src="figure-19.svg" alt="Handbook illustration 20" />
+        <div class="divider"></div>
+        <h3 class="title">
+          <span><strong>Correct workflow</strong></span>
+        </h3>
+        <img src="figure-20.svg" alt="Handbook illustration 21" />
+      </div>
+      <p class="text">
+        <span
+          >The general rule is that any transformation which learns information
+          from the data should be fitted using only the appropriate training
+          subset.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Pipelines help enforce this separation, especially when performing
+          cross-validation.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Data leakage is a particularly valuable interview topic because a
+          model can appear highly accurate while being fundamentally
+          unreliable.</span
+        >
+      </p>
+    </article>
+    <footer>
+      <a href="part-5.html">← Logistic regression</a
+      ><a href="part-7.html">Memory and storage →</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>
+

@@ -1,7 +1,335 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Learning journey · Pixel-to-digit</title><link rel=stylesheet href=style.css>
-<aside><a class=brand href=index.html><svg viewBox="0 0 7 7" width="29" fill="#6652c5"><path d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"/></svg>Pixel-to-digit</a>
-<label class=search><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input placeholder="Search handbook" aria-label="Search handbook"><kbd>/</kbd></label>
-<h4>Contents</h4><nav><a href="index.html" class=""><small>00</small>Introduction</a><a href="part-1.html" class=""><small>01</small>ML foundations</a><a href="part-2.html" class=""><small>02</small>Data representation</a><a href="part-3.html" class=""><small>03</small>Python for data science</a><a href="part-4.html" class=""><small>04</small>Maths and statistics</a><a href="part-5.html" class=""><small>05</small>Logistic regression</a><a href="part-6.html" class=""><small>06</small>ML workflow</a><a href="part-7.html" class=""><small>07</small>Memory and storage</a><a href="part-8.html" class=""><small>08</small>Model evaluation</a><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a><a href="part-10.html" class=""><small>10</small>Software engineering</a><a href="part-11.html" class="active"><small>11</small>Learning journey</a><a href="part-12.html" class=""><small>12</small>Interview preparation</a><a href="part-13.html" class=""><small>13</small>Knowledge map</a><a href="part-14.html" class=""><small>14</small>Final perspective</a></nav></aside>
-<header><button aria-label="Toggle contents" id=menu>☰</button> Pixel-to-digit</header>
-<main><div class=trail><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17"/></svg>Handbook <span>›</span> Learning journey<button id=mark aria-label="Bookmark page" title="Bookmark page"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5"><path d="M4 2H16V18L10 14L4 18Z"/></svg></button></div>
-<article><h1>Your personal learning journey</h1><h2 class="title"><span><strong>47. Challenges you actually encountered</strong></span></h2><p class="text"><span>This section is especially important for interviews. Recruiters can learn more about your ability from how you overcame a problem than from how many libraries you can name.</span></p><div class="scroll"><table><tbody><tr class="table-row"><th class="table-cell"><p class="text"><span>Challenge encountered</span></p></th><th class="table-cell"><p class="text"><span>Underlying lesson</span></p></th></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Not understanding the MNIST dataset structure</span></p></td><td class="table-cell"><p class="text"><span>Observations, features, labels and supervised learning</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Understanding how an image becomes numbers</span></p></td><td class="table-cell"><p class="text"><span>Numerical image representation</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Confusion about 784 dimensions</span></p></td><td class="table-cell"><p class="text"><span>Feature spaces and linear algebra</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>X[0]</span></code><span> failing to retrieve a DataFrame row</span></p></td><td class="table-cell"><p class="text"><span>Indexing semantics and data structures</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><code class="code"><span>.iloc</span></code><span> not working on loaded arrays</span></p></td><td class="table-cell"><p class="text"><span>Type awareness and library interfaces</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Reconstructing flattened images</span></p></td><td class="table-cell"><p class="text"><span>Shapes, axes and reshaping</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Constantly commenting out experimental Python code</span></p></td><td class="table-cell"><p class="text"><span>Interactive computing and Jupyter</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Infinite loop when inspecting labels</span></p></td><td class="table-cell"><p class="text"><span>Assignment semantics and state</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Not knowing what logistic regression does</span></p></td><td class="table-cell"><p class="text"><span>Statistical classification</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Distinguishing linear and logistic regression</span></p></td><td class="table-cell"><p class="text"><span>Continuous versus categorical prediction</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Predicting one image instead of a dataset</span></p></td><td class="table-cell"><p class="text"><span>Input shape contracts</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Predicting using the wrong estimator object</span></p></td><td class="table-cell"><p class="text"><span>Fitted state and pipeline abstraction</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Understanding probability outputs</span></p></td><td class="table-cell"><p class="text"><span>Class probabilities and class labels</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Training taking 15+ minutes repeatedly</span></p></td><td class="table-cell"><p class="text"><span>Computational efficiency and architecture</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Adding StandardScaler</span></p></td><td class="table-cell"><p class="text"><span>Descriptive statistics and preprocessing</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Increasing </span><code class="code"><span>max_iter</span></code></p></td><td class="table-cell"><p class="text"><span>Optimisation and convergence</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Saving the trained model</span></p></td><td class="table-cell"><p class="text"><span>Serialization and persistence</span></p></td></tr><tr class="table-row"><td class="table-cell"><p class="text"><span>Understanding the 83 KB model artifact</span></p></td><td class="table-cell"><p class="text"><span>Parameterisation, memory and statistical abstraction</span></p></td></tr></tbody></table></div><p class="text"><span>This is a substantial progression from where you started.</span></p><p class="text"><span>You have repeatedly encountered a practical obstacle, investigated the underlying concept and used that understanding to improve the system.</span></p><p class="text"><span>That is a strong learning narrative to communicate during interviews.</span></p></article><footer><a href="part-10.html">← Software engineering</a><a href="part-12.html">Interview preparation →</a></footer></main><script src=app.js></script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Learning journey · Pixel-to-digit</title
+  ><link rel="stylesheet" href="style.css" />
+  <aside>
+    <a class="brand" href="index.html"
+      ><svg viewBox="0 0 7 7" width="29" fill="#6652c5">
+        <path
+          d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"
+        /></svg
+      >Pixel-to-digit</a
+    >
+    <label class="search"
+      ><svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+      >
+        <circle cx="8" cy="8" r="6" />
+        <path d="M13 13l5 5" /></svg
+      ><input placeholder="Search handbook" aria-label="Search handbook" /><kbd
+        >/</kbd
+      ></label
+    >
+    <h4>Contents</h4>
+    <nav>
+      <a href="index.html" class=""><small>00</small>Introduction</a
+      ><a href="part-1.html" class=""><small>01</small>ML foundations</a
+      ><a href="part-2.html" class=""><small>02</small>Data representation</a
+      ><a href="part-3.html" class=""
+        ><small>03</small>Python for data science</a
+      ><a href="part-4.html" class=""><small>04</small>Maths and statistics</a
+      ><a href="part-5.html" class=""><small>05</small>Logistic regression</a
+      ><a href="part-6.html" class=""><small>06</small>ML workflow</a
+      ><a href="part-7.html" class=""><small>07</small>Memory and storage</a
+      ><a href="part-8.html" class=""><small>08</small>Model evaluation</a
+      ><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a
+      ><a href="part-10.html" class=""><small>10</small>Software engineering</a
+      ><a href="part-11.html" class="active"
+        ><small>11</small>Learning journey</a
+      ><a href="part-12.html" class=""><small>12</small>Interview preparation</a
+      ><a href="part-13.html" class=""><small>13</small>Knowledge map</a
+      ><a href="part-14.html" class=""><small>14</small>Final perspective</a>
+    </nav>
+  </aside>
+  <header>
+    <button aria-label="Toggle contents" id="menu">☰</button> Pixel-to-digit
+  </header>
+  <main>
+    <div class="trail">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="1.5"
+      >
+        <path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17" /></svg
+      >Handbook <span>›</span> Learning journey<button
+        id="mark"
+        aria-label="Bookmark page"
+        title="Bookmark page"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M4 2H16V18L10 14L4 18Z" />
+        </svg>
+      </button>
+    </div>
+    <article>
+      <h1>Your personal learning journey</h1>
+      <h2 class="title">
+        <span><strong>47. Challenges you actually encountered</strong></span>
+      </h2>
+      <p class="text">
+        <span
+          >This section is especially important for interviews. Recruiters can
+          learn more about your ability from how you overcame a problem than
+          from how many libraries you can name.</span
+        >
+      </p>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr class="table-row">
+              <th class="table-cell">
+                <p class="text"><span>Challenge encountered</span></p>
+              </th>
+              <th class="table-cell">
+                <p class="text"><span>Underlying lesson</span></p>
+              </th>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Not understanding the MNIST dataset structure</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Observations, features, labels and supervised
+                    learning</span
+                  >
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Understanding how an image becomes numbers</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Numerical image representation</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Confusion about 784 dimensions</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Feature spaces and linear algebra</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>X[0]</span></code
+                  ><span> failing to retrieve a DataFrame row</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Indexing semantics and data structures</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <code class="code"><span>.iloc</span></code
+                  ><span> not working on loaded arrays</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Type awareness and library interfaces</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Reconstructing flattened images</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Shapes, axes and reshaping</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Constantly commenting out experimental Python code</span
+                  >
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Interactive computing and Jupyter</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Infinite loop when inspecting labels</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Assignment semantics and state</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Not knowing what logistic regression does</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Statistical classification</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Distinguishing linear and logistic regression</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Continuous versus categorical prediction</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Predicting one image instead of a dataset</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Input shape contracts</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Predicting using the wrong estimator object</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Fitted state and pipeline abstraction</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Understanding probability outputs</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Class probabilities and class labels</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Training taking 15+ minutes repeatedly</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Computational efficiency and architecture</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Adding StandardScaler</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span>Descriptive statistics and preprocessing</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Increasing </span
+                  ><code class="code"><span>max_iter</span></code>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Optimisation and convergence</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text"><span>Saving the trained model</span></p>
+              </td>
+              <td class="table-cell">
+                <p class="text"><span>Serialization and persistence</span></p>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="table-cell">
+                <p class="text">
+                  <span>Understanding the 83 KB model artifact</span>
+                </p>
+              </td>
+              <td class="table-cell">
+                <p class="text">
+                  <span
+                    >Parameterisation, memory and statistical abstraction</span
+                  >
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text">
+        <span>This is a substantial progression from where you started.</span>
+      </p>
+      <p class="text">
+        <span
+          >You have repeatedly encountered a practical obstacle, investigated
+          the underlying concept and used that understanding to improve the
+          system.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >That is a strong learning narrative to communicate during
+          interviews.</span
+        >
+      </p>
+    </article>
+    <footer>
+      <a href="part-10.html">← Software engineering</a
+      ><a href="part-12.html">Interview preparation →</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>

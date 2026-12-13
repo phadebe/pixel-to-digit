@@ -1,7 +1,137 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Introduction · Pixel-to-digit</title><link rel=stylesheet href=style.css>
-<aside><a class=brand href=index.html><svg viewBox="0 0 7 7" width="29" fill="#6652c5"><path d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"/></svg>Pixel-to-digit</a>
-<label class=search><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input placeholder="Search handbook" aria-label="Search handbook"><kbd>/</kbd></label>
-<h4>Contents</h4><nav><a href="index.html" class="active"><small>00</small>Introduction</a><a href="part-1.html" class=""><small>01</small>ML foundations</a><a href="part-2.html" class=""><small>02</small>Data representation</a><a href="part-3.html" class=""><small>03</small>Python for data science</a><a href="part-4.html" class=""><small>04</small>Maths and statistics</a><a href="part-5.html" class=""><small>05</small>Logistic regression</a><a href="part-6.html" class=""><small>06</small>ML workflow</a><a href="part-7.html" class=""><small>07</small>Memory and storage</a><a href="part-8.html" class=""><small>08</small>Model evaluation</a><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a><a href="part-10.html" class=""><small>10</small>Software engineering</a><a href="part-11.html" class=""><small>11</small>Learning journey</a><a href="part-12.html" class=""><small>12</small>Interview preparation</a><a href="part-13.html" class=""><small>13</small>Knowledge map</a><a href="part-14.html" class=""><small>14</small>Final perspective</a></nav></aside>
-<header><button aria-label="Toggle contents" id=menu>☰</button> Pixel-to-digit</header>
-<main><div class=trail><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17"/></svg>Handbook <span>›</span> Introduction<button id=mark aria-label="Bookmark page" title="Bookmark page"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5"><path d="M4 2H16V18L10 14L4 18Z"/></svg></button></div>
-<article><h1>Data Science & Machine Learning Knowledge Handbook</h1><p class="text"><span class="text"><span><em>From raw pixels to a trained predictive model.</em></span></span></p><p class="text"><span>Your Pixel-to-digit project is particularly valuable because you didn't simply start with a machine learning tutorial and copy a working classifier. You had to understand how a computer represents images mathematically, how datasets are structured, how statistical models learn, how predictions are generated, and eventually how to turn an expensive training process into reusable software.</span></p><p class="text"><span>You've been learning across five interconnected disciplines:</span></p><div class="box" style=""><img src="figure-0.svg" alt="Handbook illustration 1"></div><p class="text"><span>I've reconstructed this handbook from our previous project discussions, including your difficulties with pandas indexing, understanding 784-dimensional data, experimenting with Jupyter, implementing logistic regression, scaling the dataset, increasing training iterations and persisting your trained model.</span></p><p class="text"><span>I'll distinguish concepts you've directly encountered from related interview knowledge worth learning next. I haven't independently benchmarked your current repository, so I won't invent accuracy figures or claim you've implemented features that are still planned.</span></p><p class="text"><span>The objective is not simply to memorise definitions. It is to become capable of reasoning from first principles when a recruiter asks you a question you've never encountered before.</span></p></article><footer><a href="part-1.html">ML foundations →</a></footer></main><script src=app.js></script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Introduction · Pixel-to-digit</title
+  ><link rel="stylesheet" href="style.css" />
+  <aside>
+    <a class="brand" href="index.html"
+      ><svg viewBox="0 0 7 7" width="29" fill="#6652c5">
+        <path
+          d="M0 0h2v2H0zM2.5 0h2v2h-2zM5 0h2v2H5zM5 2.5h2v2H5zM2.5 2.5h2v2h-2zM0 5h2v2H0zM2.5 5h2v2h-2zM5 5h2v2H5z"
+        /></svg
+      >Pixel-to-digit</a
+    >
+    <label class="search"
+      ><svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+      >
+        <circle cx="8" cy="8" r="6" />
+        <path d="M13 13l5 5" /></svg
+      ><input placeholder="Search handbook" aria-label="Search handbook" /><kbd
+        >/</kbd
+      ></label
+    >
+    <h4>Contents</h4>
+    <nav>
+      <a href="index.html" class="active"><small>00</small>Introduction</a
+      ><a href="part-1.html" class=""><small>01</small>ML foundations</a
+      ><a href="part-2.html" class=""><small>02</small>Data representation</a
+      ><a href="part-3.html" class=""
+        ><small>03</small>Python for data science</a
+      ><a href="part-4.html" class=""><small>04</small>Maths and statistics</a
+      ><a href="part-5.html" class=""><small>05</small>Logistic regression</a
+      ><a href="part-6.html" class=""><small>06</small>ML workflow</a
+      ><a href="part-7.html" class=""><small>07</small>Memory and storage</a
+      ><a href="part-8.html" class=""><small>08</small>Model evaluation</a
+      ><a href="part-9.html" class=""><small>09</small>Broader ML concepts</a
+      ><a href="part-10.html" class=""><small>10</small>Software engineering</a
+      ><a href="part-11.html" class=""><small>11</small>Learning journey</a
+      ><a href="part-12.html" class=""><small>12</small>Interview preparation</a
+      ><a href="part-13.html" class=""><small>13</small>Knowledge map</a
+      ><a href="part-14.html" class=""><small>14</small>Final perspective</a>
+    </nav>
+  </aside>
+  <header>
+    <button aria-label="Toggle contents" id="menu">☰</button> Pixel-to-digit
+  </header>
+  <main>
+    <div class="trail">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="1.5"
+      >
+        <path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17" /></svg
+      >Handbook <span>›</span> Introduction<button
+        id="mark"
+        aria-label="Bookmark page"
+        title="Bookmark page"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M4 2H16V18L10 14L4 18Z" />
+        </svg>
+      </button>
+    </div>
+    <article>
+      <h1>Data Science & Machine Learning Knowledge Handbook</h1>
+      <p class="text">
+        <span class="text"
+          ><span
+            ><em>From raw pixels to a trained predictive model.</em></span
+          ></span
+        >
+      </p>
+      <p class="text">
+        <span
+          >Your Pixel-to-digit project is particularly valuable because you
+          didn't simply start with a machine learning tutorial and copy a
+          working classifier. You had to understand how a computer represents
+          images mathematically, how datasets are structured, how statistical
+          models learn, how predictions are generated, and eventually how to
+          turn an expensive training process into reusable software.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >You've been learning across five interconnected disciplines:</span
+        >
+      </p>
+      <div class="box" style="">
+        <img src="figure-0.svg" alt="Handbook illustration 1" />
+      </div>
+      <p class="text">
+        <span
+          >I've reconstructed this handbook from our previous project
+          discussions, including your difficulties with pandas indexing,
+          understanding 784-dimensional data, experimenting with Jupyter,
+          implementing logistic regression, scaling the dataset, increasing
+          training iterations and persisting your trained model.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >I'll distinguish concepts you've directly encountered from related
+          interview knowledge worth learning next. I haven't independently
+          benchmarked your current repository, so I won't invent accuracy
+          figures or claim you've implemented features that are still
+          planned.</span
+        >
+      </p>
+      <p class="text">
+        <span
+          >The objective is not simply to memorise definitions. It is to become
+          capable of reasoning from first principles when a recruiter asks you a
+          question you've never encountered before.</span
+        >
+      </p>
+    </article>
+    <footer><a href="part-1.html">ML foundations →</a></footer>
+  </main>
+  <script src="app.js"></script>
+</html>
